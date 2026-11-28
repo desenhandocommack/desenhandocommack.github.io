@@ -19,5 +19,15 @@ links:
   "67_animações_protótipo-de-jogo-do-baruc.gif": "https://youtube.com/playlist?list=PLIEuiPcrquC4&themeRefresh=1"
   "68_3D_gumball.mp4": "https://youtube.com/live/6UCUtHtC-V0"
   "70_personagens_design-de-personagens.png": "https://youtube.com/live/yJ-1qqq4BpM"
+credits:
+  "73":
+    text: "Design original por Asfalto Pavi"
+    url: "https://www.instagram.com/asfalto_pavi/"
+    icon: "photo_camera"
+tier:
+  "73":
+    badge: "Membros Tier II"
+    text: "Vídeo completo disponível para membros Tier II"
+    link: "https://www.youtube.com/channel/UC6YRUJ8u87onWYaVjFiSbCw/join"
 ---
 

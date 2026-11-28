@@ -84,9 +84,35 @@
       {{ $galleryJson = `[{"type":"video","src":"/images/portfolio/73_3D_Pavi-da-asfalto.mp4","thumb":"/images/portfolio/74_3D_Pavi-da-asfalto.png","title":"Pavi Da Asfalto (Vídeo)"},{"type":"image","src":"/images/portfolio/74_3D_Pavi-da-asfalto.png","thumb":"/images/portfolio/74_3D_Pavi-da-asfalto.png","title":"Pavi Da Asfalto - Vista 1"},{"type":"image","src":"/images/portfolio/75_3D_Pavi-da-asfalto.png","thumb":"/images/portfolio/75_3D_Pavi-da-asfalto.png","title":"Pavi Da Asfalto - Vista 2"},{"type":"image","src":"/images/portfolio/76_3D_Pavi-da-asfalto.png","thumb":"/images/portfolio/76_3D_Pavi-da-asfalto.png","title":"Pavi Da Asfalto - Vista 3"},{"type":"image","src":"/images/portfolio/77_3D_Pavi-da-asfalto.png","thumb":"/images/portfolio/77_3D_Pavi-da-asfalto.png","title":"Pavi Da Asfalto - Vista 4"}]` }}
     {{ end }}
 
+    {{/* Créditos adicionais / Design original */}}
+    {{ $credit := "" }}
+    {{ if isset $.Params "credits" }}
+      {{ $credit = index $.Params.credits $numPrefix }}
+      {{ if not $credit }}
+        {{ $credit = index $.Params.credits $filename }}
+      {{ end }}
+    {{ end }}
+    {{ $creditJson := "" }}
+    {{ if $credit }}
+      {{ $creditJson = jsonify $credit }}
+    {{ end }}
+
+    {{/* Informações de Membros / Tier */}}
+    {{ $tier := "" }}
+    {{ if isset $.Params "tier" }}
+      {{ $tier = index $.Params.tier $numPrefix }}
+      {{ if not $tier }}
+        {{ $tier = index $.Params.tier $filename }}
+      {{ end }}
+    {{ end }}
+    {{ $tierJson := "" }}
+    {{ if $tier }}
+      {{ $tierJson = jsonify $tier }}
+    {{ end }}
+
     {{ $isVideo := or (hasSuffix $filename ".mp4") (hasSuffix $filename ".webm") }}
     <div class="portfolio-item {{ if $isVertical }}portfolio-item-vertical{{ end }}" data-category="{{ $category }}"
-      data-link="{{ $link }}" {{ if $galleryJson }}data-gallery='{{ $galleryJson | safeHTMLAttr }}'{{ end }}>
+      data-link="{{ $link }}" {{ if $creditJson }}data-credit='{{ $creditJson | safeHTMLAttr }}'{{ end }} {{ if $tierJson }}data-tier='{{ $tierJson | safeHTMLAttr }}'{{ end }} {{ if $galleryJson }}data-gallery='{{ $galleryJson | safeHTMLAttr }}'{{ end }}>
       <div class="portfolio-img-box">
         {{ if $isVideo }}
         <video src="{{ $imgSrc }}" autoplay loop muted playsinline></video>
@@ -98,6 +124,12 @@
       <div class="portfolio-item-gallery-badge" title="Projeto com galeria de imagens">
         <span class="material-symbols-rounded">photo_library</span>
         <span>5 mídias</span>
+      </div>
+      {{ end }}
+      {{ if $tier }}
+      <div class="portfolio-item-tier-badge" title="{{ $tier.text | default "Disponível para membros Tier II" }}">
+        <span class="material-symbols-rounded">stars</span>
+        <span>{{ $tier.badge | default "Tier II" }}</span>
       </div>
       {{ end }}
       {{ if $link }}
@@ -134,10 +166,18 @@
     <div class="lightbox-caption" id="lightboxCaption">
       <h3></h3>
       <span class="lightbox-tag"></span>
-      <div style="margin-top: 1rem;">
+      <div class="lightbox-actions" style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: center;">
         <a href="" id="lightboxLink" target="_blank" class="lightbox-link-btn" style="display: none;">
           <span class="material-symbols-rounded">play_circle</span>
           Assistir Processo
+        </a>
+        <a href="" id="lightboxCredit" target="_blank" rel="noopener noreferrer" class="lightbox-credit-btn" style="display: none;">
+          <span class="material-symbols-rounded">photo_camera</span>
+          <span class="lightbox-credit-text">Design original</span>
+        </a>
+        <a href="" id="lightboxTier" target="_blank" rel="noopener noreferrer" class="lightbox-tier-btn" style="display: none;">
+          <span class="material-symbols-rounded">stars</span>
+          <span class="lightbox-tier-text">Vídeo completo para Membros Tier II</span>
         </a>
       </div>
     </div>
@@ -223,6 +263,8 @@
       const title = currentItem.querySelector(".portfolio-info h3").textContent;
       const tag = currentItem.querySelector(".portfolio-info .portfolio-tag").textContent;
       const link = currentItem.getAttribute("data-link");
+      const creditAttr = currentItem.getAttribute("data-credit");
+      const tierAttr = currentItem.getAttribute("data-tier");
       const galleryDataAttr = currentItem.getAttribute("data-gallery");
 
       // Limpa e prepara miniaturas se houver galeria interna
@@ -297,6 +339,51 @@
       } else {
         lightboxLink.style.display = "none";
         lightboxLink.href = "";
+      }
+
+      const lightboxCredit = document.getElementById("lightboxCredit");
+      if (creditAttr) {
+        try {
+          const creditData = JSON.parse(creditAttr);
+          if (creditData && creditData.url) {
+            lightboxCredit.href = creditData.url;
+            lightboxCredit.style.display = "inline-flex";
+            const iconName = creditData.icon || "photo_camera";
+            const labelText = creditData.text || "Design original";
+            lightboxCredit.innerHTML = `<span class="material-symbols-rounded">${iconName}</span> <span class="lightbox-credit-text">${labelText}</span>`;
+          } else {
+            lightboxCredit.style.display = "none";
+            lightboxCredit.href = "";
+          }
+        } catch (err) {
+          lightboxCredit.style.display = "none";
+          lightboxCredit.href = "";
+        }
+      } else {
+        lightboxCredit.style.display = "none";
+        lightboxCredit.href = "";
+      }
+
+      const lightboxTier = document.getElementById("lightboxTier");
+      if (tierAttr) {
+        try {
+          const tierData = JSON.parse(tierAttr);
+          if (tierData) {
+            lightboxTier.href = tierData.link || "https://www.youtube.com/channel/UC6YRUJ8u87onWYaVjFiSbCw/join";
+            lightboxTier.style.display = "inline-flex";
+            const tierText = tierData.text || "Vídeo completo para Membros Tier II";
+            lightboxTier.innerHTML = `<span class="material-symbols-rounded">stars</span> <span class="lightbox-tier-text">${tierText}</span>`;
+          } else {
+            lightboxTier.style.display = "none";
+            lightboxTier.href = "";
+          }
+        } catch (err) {
+          lightboxTier.style.display = "none";
+          lightboxTier.href = "";
+        }
+      } else {
+        lightboxTier.style.display = "none";
+        lightboxTier.href = "";
       }
 
       if (!isLightboxOpen) {
