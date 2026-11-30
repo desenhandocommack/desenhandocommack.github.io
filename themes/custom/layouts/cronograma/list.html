@@ -3111,7 +3111,7 @@
     transform: translateX(-50%) translateY(4px);
     background-color: #1e293b;
     color: #f8fafc;
-    padding: 7px 11px;
+    padding: 9px 12px;
     border-radius: 8px;
     font-size: 11px;
     font-weight: 600;
@@ -3120,13 +3120,80 @@
     word-break: normal;
     overflow-wrap: break-word;
     width: max-content;
-    max-width: 220px;
+    max-width: 230px;
     text-align: center;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.15);
     z-index: 999999;
-    pointer-events: none;
+    pointer-events: auto;
     transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .cal-info-tooltip-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 3px 8px;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: #ffffff !important;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.4);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .cal-info-tooltip-btn:hover {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+    color: #ffffff !important;
+  }
+
+  .cal-info-tooltip-btn .material-symbols-rounded {
+    font-size: 12px;
+    color: #fde047;
+  }
+
+  .desc-mention {
+    color: #2bb8fc;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .desc-mention:hover {
+    color: #fe55bd;
+    text-decoration: underline;
+  }
+
+  .historico-tier-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: #ffffff !important;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none !important;
+    box-shadow: 0 1px 6px rgba(124, 58, 237, 0.35);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .historico-tier-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+    color: #ffffff !important;
+  }
+
+  .historico-tier-btn .material-symbols-rounded {
+    font-size: 11px;
+    color: #fde047;
   }
 
   .cal-info-tooltip::after {
@@ -3857,8 +3924,28 @@
     "link": "https://www.youtube.com/@desenhandocommack",
     "dataHora": "2026-11-28T11:00:00-03:00",
     "titulo": "O personagem dela ganhou uma versão 3D",
-    "descricao": "Disponível pro público até segunda-feira. Apenas para membros Tier II a partir do dia 01/12/2026.",
+    "descricao": "Registrei a trajetória completa da fanart que eu fiz da <a href=\"https://www.instagram.com/asfalto_pavi/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"desc-mention\">@asfalto_pavi</a>. Desenhei uma versão chibi da persona dela, e depois, transformei em 3D usando o Blender.<br><br>⭐ <strong>Disponível apenas para membros Tier II.</strong>",
     "aviso": "Apenas para membros Tier II a partir do dia 01/12/2026"
+  },
+  {
+    "id": "live-01dez2026",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.png",
+    "link": "https://www.youtube.com/@desenhandocommack/live",
+    "dataHora": "2026-12-01T19:30:00-03:00",
+    "titulo": "Desenhe Comigo",
+    "descricao": "Live de desenho para rabiscar, praticar e bater um papo ao vivo."
+  },
+  {
+    "id": "live-03dez2026",
+    "tipo": "live",
+    "categoria": "Estudos",
+    "capa": "/images/cronograma/estude-comigo-lives.png",
+    "link": "https://www.youtube.com/@desenhandocommack/live",
+    "dataHora": "2026-12-03T19:30:00-03:00",
+    "titulo": "Estude Comigo",
+    "descricao": "Sessão de estudos ao vivo focada em prática, técnicas de arte e aprendizado."
   }
 ];
 
@@ -3981,7 +4068,13 @@
                           <span class="material-symbols-rounded">stars</span>
                           Info
                         </span>
-                        <div class="cal-info-tooltip">${ev.aviso}</div>
+                        <div class="cal-info-tooltip">
+                          <div>${ev.aviso}</div>
+                          <a href="https://www.youtube.com/channel/UC6YRUJ8u87onWYaVjFiSbCw/join" target="_blank" rel="noopener noreferrer" class="cal-info-tooltip-btn">
+                            <span class="material-symbols-rounded">stars</span>
+                            Virar Membro
+                          </a>
+                        </div>
                       </div>
                     `;
                   } else {
@@ -4147,9 +4240,15 @@
 
                     <div class="historico-bottom-row">
 
-                      <div>
+                      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 
                         ${item.categoria ? `<span class="badge-category">${item.categoria}</span>` : ''}
+                        ${item.descricao && item.descricao.includes("Tier II") ? `
+                          <a href="https://www.youtube.com/channel/UC6YRUJ8u87onWYaVjFiSbCw/join" target="_blank" rel="noopener noreferrer" class="historico-tier-btn" title="Apenas para membros Tier II">
+                            <span class="material-symbols-rounded">stars</span>
+                            Virar Membro
+                          </a>
+                        ` : ''}
 
                       </div>
 

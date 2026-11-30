@@ -104,7 +104,27 @@
     "link": "https://www.youtube.com/@desenhandocommack",
     "dataHora": "2026-11-28T11:00:00-03:00",
     "titulo": "O personagem dela ganhou uma versão 3D",
-    "descricao": "Disponível pro público até segunda-feira. Apenas para membros Tier II a partir do dia 01/12/2026.",
+    "descricao": "Registrei a trajetória completa da fanart que eu fiz da <a href=\"https://www.instagram.com/asfalto_pavi/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"desc-mention\">@asfalto_pavi</a>. Desenhei uma versão chibi da persona dela, e depois, transformei em 3D usando o Blender.<br><br>⭐ <strong>Disponível apenas para membros Tier II.</strong>",
     "aviso": "Apenas para membros Tier II a partir do dia 01/12/2026"
+  },
+  {
+    "id": "live-01dez2026",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.png",
+    "link": "https://www.youtube.com/@desenhandocommack/live",
+    "dataHora": "2026-12-01T19:30:00-03:00",
+    "titulo": "Desenhe Comigo",
+    "descricao": "Live de desenho para rabiscar, praticar e bater um papo ao vivo."
+  },
+  {
+    "id": "live-03dez2026",
+    "tipo": "live",
+    "categoria": "Estudos",
+    "capa": "/images/cronograma/estude-comigo-lives.png",
+    "link": "https://www.youtube.com/@desenhandocommack/live",
+    "dataHora": "2026-12-03T19:30:00-03:00",
+    "titulo": "Estude Comigo",
+    "descricao": "Sessão de estudos ao vivo focada em prática, técnicas de arte e aprendizado."
   }
 ]
