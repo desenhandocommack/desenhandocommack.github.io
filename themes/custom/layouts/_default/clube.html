@@ -159,6 +159,12 @@
           {{ if .animado }}
           <span class="emoji-tag-gif">GIF</span>
           {{ end }}
+          {{ if .desbloqueio }}
+          <span class="emoji-tag-unlocked" title="{{ .desbloqueio }}">
+            <span class="material-symbols-rounded">lock_open</span>
+            <span>{{ .desbloqueioBadge | default "Desbloqueado" }}</span>
+          </span>
+          {{ end }}
 
           <div class="emoji-image-box">
             <div class="emoji-aura"></div>
@@ -176,6 +182,12 @@
               <strong>{{ .titulo }}</strong>
             </div>
             <p>{{ .descricao }}</p>
+            {{ if .desbloqueio }}
+            <div class="emoji-unlock-note">
+              <span class="material-symbols-rounded">lock_open</span>
+              <span>{{ .desbloqueio }}</span>
+            </div>
+            {{ end }}
           </div>
         </div>
         {{ end }}

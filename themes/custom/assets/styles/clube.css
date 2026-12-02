@@ -635,9 +635,9 @@
 
 .emojis-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-  max-width: 760px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.15rem;
+  max-width: 1140px;
   margin: 0 auto;
 }
 
@@ -676,6 +676,46 @@
   text-transform: uppercase;
   padding: 1px 7px;
   border-radius: 9999px;
+}
+
+.emoji-tag-unlocked {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #059669;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  line-height: 1.2;
+}
+
+.emoji-tag-unlocked .material-symbols-rounded {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.emoji-unlock-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #34d399;
+  font-size: 0.72rem;
+  font-weight: 700;
+  width: 100%;
+}
+
+.emoji-unlock-note .material-symbols-rounded {
+  font-size: 14px;
 }
 
 .emoji-image-box {
@@ -879,6 +919,11 @@
     overflow-x: auto;
     padding-bottom: 1rem;
     scrollbar-width: thin;
+  }
+
+  .emojis-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 680px;
   }
 }
 

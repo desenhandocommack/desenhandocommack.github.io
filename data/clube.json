@@ -138,6 +138,26 @@
       "imagem": "/images/membros/corte.gif",
       "glow": "rgba(32, 201, 151, 0.45)",
       "animado": true
+    },
+    {
+      "id": "hehe",
+      "codigo": ":hehe:",
+      "titulo": "Hehe",
+      "descricao": "Aquele sorrisinho maroto pra quando o caos ou uma zoeira aparece no chat.",
+      "imagem": "/images/membros/hehe_256.png",
+      "glow": "rgba(168, 85, 247, 0.45)",
+      "desbloqueioBadge": "5 membros",
+      "desbloqueio": "Desbloqueado com 5 membros no clube"
+    },
+    {
+      "id": "ban-do-lony",
+      "codigo": ":ban:",
+      "titulo": "Ban do Lony",
+      "descricao": "O lendário martelo do ban! Pra reagir quando alguém apronta no chat.",
+      "imagem": "/images/membros/ban-do-lony_256.png",
+      "glow": "rgba(233, 30, 99, 0.48)",
+      "desbloqueioBadge": "5 membros",
+      "desbloqueio": "Desbloqueado com 5 membros no clube"
     }
   ]
 }
