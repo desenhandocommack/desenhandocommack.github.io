@@ -2940,6 +2940,17 @@
 
   }
 
+  /* Borda gradiente 4px (mesmas cores do botão Cronograma) para capas com tag de membros */
+  .cal-thumb-wrap.thumb-membros-border,
+  .historico-thumb.thumb-membros-border {
+    border: 4px solid transparent;
+    border-radius: 10px;
+    background: linear-gradient(#000, #000) padding-box,
+                linear-gradient(135deg, #2bb8fc, #fe55bd) border-box;
+    box-sizing: border-box;
+    box-shadow: 0 4px 14px rgba(254, 85, 189, 0.25), 0 2px 8px rgba(43, 184, 252, 0.2);
+  }
+
 
 
   .cal-thumb-wrap img {
@@ -3979,12 +3990,14 @@
                   }
                 }
 
+                const ehVideoMembros = tagClasse === 'tag-tier2' || (ev.aviso && ev.aviso.includes("Tier II")) || (ev.descricao && ev.descricao.includes("Tier II"));
+
                 eventosHtml += `
 
                   <${ehPassado && ev.link ? `a href="${ev.link}" target="_blank" rel="noopener noreferrer"` : 'div'} class="cal-item-evento ${!ehPassado ? 'nao-lancado' : ''}">
                     <div class="cal-titulo-tooltip">${ev.titulo}</div>
 
-                    <div class="cal-thumb-wrap">
+                    <div class="cal-thumb-wrap ${ehVideoMembros ? 'thumb-membros-border' : ''}">
                       <img src="${ev.capa}" alt="${ev.titulo}" onerror="this.src='/images/agenda-lives.png';">
                       ${ehPassado ? '<div class="cal-thumb-overlay-concluido"></div>' : ''}
                       <span class="cal-tag-tipo ${tagClasse}">${tagTexto}</span>
@@ -4064,9 +4077,11 @@
 
                 histCard.className = "historico-card";
 
+                const ehVideoMembrosHist = (item.aviso && item.aviso.includes("Tier II")) || (item.descricao && item.descricao.includes("Tier II"));
+
                 histCard.innerHTML = `
 
-                  <div class="historico-thumb">
+                  <div class="historico-thumb ${ehVideoMembrosHist ? 'thumb-membros-border' : ''}">
                     <span class="thumb-tag-tipo ${item.tipo === 'video' ? 'tag-video' : ''}">${item.tipo === 'video' ? 'Vídeo' : 'Live'}</span>
                     <img src="${item.capa}" alt="${item.titulo}" onerror="this.onerror=null; this.src='/images/agenda-lives.png';">
 
