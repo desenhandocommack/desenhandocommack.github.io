@@ -129,5 +129,15 @@
     "dataHora": "2026-12-02T19:30:00-03:00",
     "titulo": "Estude Comigo",
     "descricao": "Sessão de estudos ao vivo focada em prática, técnicas de arte e aprendizado."
+  },
+  {
+    "id": "video-lineart-lisa-no-krita-04dez2026",
+    "tipo": "video",
+    "categoria": "Tutorial Krita",
+    "capa": "/images/cronograma/lineart-lisa-no-krita-estabilizador-e-pincel-certo_portugues6.png",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2026-12-04T11:00:00-03:00",
+    "titulo": "Lineart lisa no Krita: estabilizador e pincel certo",
+    "descricao": "Aprenda a fazer uma lineart limpa e sem tremer no Krita usando o estabilizador e escolhendo o pincel certo."
   }
 ]

@@ -29,6 +29,17 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
+          fetch-depth: 0
+      - name: Restore cronograma file timestamps from Git
+        run: |
+          for f in data/programacao.json data/lives/live.json data/lives/upcoming.json data/lives/history.json static/programacao.json content/cronograma/programacao.json content/cronograma/_index.md themes/custom/layouts/cronograma/list.html; do
+            if [ -f "$f" ]; then
+              ts=$(git log -1 --format=%cI -- "$f")
+              if [ -n "$ts" ]; then
+                touch -d "$ts" "$f"
+              fi
+            fi
+          done
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:

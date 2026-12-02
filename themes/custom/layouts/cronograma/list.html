@@ -3287,7 +3287,33 @@
 
           <h1 class="title-main">Agenda de Conteúdos</h1>
 
-          <p id="atualizado-em" class="updated-label">Atualizada: Sexta-feira, 27/11</p>
+          {{- $cronogramaFiles := slice
+            "data/programacao.json"
+            "data/lives/live.json"
+            "data/lives/upcoming.json"
+            "data/lives/history.json"
+            "static/programacao.json"
+            "content/cronograma/programacao.json"
+            "content/cronograma/_index.md"
+            "themes/custom/layouts/cronograma/list.html"
+          -}}
+          {{- $latestMod := time.AsTime "2000-01-01T00:00:00Z" -}}
+          {{- range $cronogramaFiles -}}
+            {{- if fileExists . -}}
+              {{- $stat := os.Stat . -}}
+              {{- if gt $stat.ModTime.Unix $latestMod.Unix -}}
+                {{- $latestMod = $stat.ModTime -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+          {{- if eq $latestMod.Year 2000 -}}
+            {{- $latestMod = now -}}
+          {{- end -}}
+          {{- $localMod := time.In "America/Sao_Paulo" $latestMod -}}
+          {{- $weekdaysPt := slice "Domingo" "Segunda-feira" "Terça-feira" "Quarta-feira" "Quinta-feira" "Sexta-feira" "Sábado" -}}
+          {{- $diaSemana := index $weekdaysPt (int $localMod.Weekday) -}}
+          {{- $dataFormatada := dateFormat "02/01" $localMod -}}
+          <p id="atualizado-em" class="updated-label">Atualizada: {{ $diaSemana }}, {{ $dataFormatada }}</p>
 
         </div>
 
@@ -3818,139 +3844,7 @@
 
       try {
 
-                                                                const programados = [
-  {
-    "id": "live-desenhando-de-boa-04nov2026",
-    "tipo": "live",
-    "categoria": "Desenho",
-    "capa": "/images/cronograma/ajustando-a-tia-vtuber-ia.png",
-    "link": "https://youtube.com/live/-C-rSmtKVSU",
-    "dataHora": "2026-11-04T18:30:00-03:00",
-    "titulo": "Ajustando a Tia Vtuber, desenhando e conversando",
-    "descricao": "Testando as novas configurações da live enquanto rabisco desenhos aleatórios e converso com o chat."
-  },
-  {
-    "id": "como-animar-no-krita-10minutos",
-    "tipo": "video",
-    "categoria": "Tutorial Krita",
-    "capa": "/images/videos/como-animar-no-krita-10minutos_thumb1.png",
-    "link": "https://youtu.be/lF-qUkukQQw",
-    "dataHora": "2026-11-06T15:30:00-03:00",
-    "titulo": "Como animar no Krita em 10 minutos (versão 5.3, para iniciantes)",
-    "descricao": "Aprenda a animar no Krita de forma rápida, simples e sem travar na interface do Krita. Neste guia prático de 10 minutos para o Krita 5.3 eu vou te mostrar a linha do tempo de animação, as Casca de Cebola (Onion Skin) e também a como exportar sua primeira animação 2D."
-  },
-  {
-    "id": "live-10nov2026",
-    "tipo": "live",
-    "categoria": "Desenho",
-    "capa": "/images/cronograma/desenhe-comigo-lives.png",
-    "link": "https://www.youtube.com/@desenhandocommack",
-    "dataHora": "2026-11-10T19:30:00-03:00",
-    "titulo": "Desenhando cartoons no Krita",
-    "descricao": "desenhando uns cartoons pra manter a atividade e testando a tiahuhus com o chat.",
-    "members": [
-      "Alexandre_Rib (3º membro)",
-      "SeuPedilhi (4º membro)"
-    ],
-    "gifts": [
-      "Zaxtremium"
-    ]
-  },
-  {
-    "id": "video-desenhando-um-personagem-do-zero-13nov2026",
-    "tipo": "video",
-    "categoria": "Processo Completo",
-    "capa": "/images/videos/desenhando-um-personagem-do-zero_thumb1.png",
-    "link": "https://youtu.be/HnTBNUwMrl8",
-    "dataHora": "2026-11-13T15:30:00-03:00",
-    "titulo": "Desenhando um personagem do zero no Krita (meu processo completo)",
-    "descricao": "Acompanhe comigo o processo completo desenhando um personagem no Krita do zero, passando pelo rascunho solto, lineart limpa e até fazendo a pintura com aquela sombra maneira pro nosso desenho."
-  },
-  {
-    "id": "live-17nov2026",
-    "tipo": "live",
-    "categoria": "Desenho",
-    "capa": "/images/cronograma/live-shin-chan-no-grid_17-11.png",
-    "link": "https://youtube.com/live/22pdLzBy6eg",
-    "dataHora": "2026-11-17T19:30:00-03:00",
-    "titulo": "Sketches na grade de perspectiva",
-    "descricao": "Hoje escolhi o personagem Shin Chan pra desenhar num grid de perspectiva. É uma coisa que eu gosto de fazer pra continuar praticando sem precisar ser criativa ao mesmo tempo.",
-    "aviso": "Adiada de ontem",
-    "members": [
-      "Ikazemin27 (5º membro)"
-    ],
-    "supporters": [
-      "Ikazemin27"
-    ],
-    "gifts": [
-      "LuísKedwin"
-    ]
-  },
-  {
-    "id": "video-10-atalhos-krita-20nov2026",
-    "tipo": "video",
-    "categoria": "Tutorial Krita",
-    "capa": "/images/cronograma/atalhos-no-krita-desenhe-mais-rapido.png",
-    "link": "https://youtu.be/ZSqt6hkPtuM",
-    "dataHora": "2026-11-20T15:30:00-03:00",
-    "titulo": "Os 10 atalhos do Krita que todo iniciante precisa saber",
-    "descricao": "Vem ver os 10 atalhos essenciais que todo iniciante precisa dominar para desenhar mais rápido no Krita. Veja como desfazer e recuperar traços, atalho pra achar erros anatômico, o segredo da borraca no Krita e dicas pra todas as etapas do desenho."
-  },
-  {
-    "id": "live-25nov2026",
-    "tipo": "live",
-    "categoria": "Desenho",
-    "capa": "/images/cronograma/surgindo-um-novo-carinha.png",
-    "link": "https://youtube.com/live/uO-lRi60e0c",
-    "dataHora": "2026-11-25T19:30:00-03:00",
-    "titulo": "Sketching tranquilo que pode virar alguma coisa depois",
-    "descricao": "Na tentativa de me manter rabiscando qualquer coisa durante a semana, surgiu um novo carinha que pode ser trabalhado melhor em outro dia. Eu gosto quando surgem coisas com potencial de virar algum projeto ou, pelo menos, uma nova sessão de sketching no futuro, quando eu não estiver muito criativa."
-  },
-  {
-    "id": "video-programas-de-desenho-gratis-27nov2026",
-    "tipo": "video",
-    "categoria": "Desenho",
-    "capa": "/images/cronograma/programas-de-desenho-gratis-2026-2027-qual-escolher.png",
-    "link": "https://youtu.be/nXr06oHI3_w",
-    "dataHora": "2026-11-27T15:30:00-03:00",
-    "titulo": "Programas de desenho grátis em 2026: qual escolher para começar?",
-    "descricao": "Se você tá querendo começar na arte digital mas não sabe qual programa escolher, nesse vídeo eu trouxe uma lista com os melhores programas de desenho digital gratuito pra PC bom, PC fraco, tablet e celular. Vem ver essas opções."
-  },
-  {
-    "id": "video-fanart-em-3d-parte2-28nov2026",
-    "tipo": "video",
-    "categoria": "3D",
-    "capa": "/images/cronograma/fanart-em-3d_parte2.png",
-    "link": "https://www.youtube.com/@desenhandocommack",
-    "dataHora": "2026-11-28T11:00:00-03:00",
-    "titulo": "O personagem dela ganhou uma versão 3D",
-    "descricao": "Registrei a trajetória completa da fanart que eu fiz da <a href=\"https://www.instagram.com/asfalto_pavi/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"desc-mention\">@asfalto_pavi</a>. Desenhei uma versão chibi da persona dela, e depois, transformei em 3D usando o Blender.<br><br>⭐ <strong>Disponível apenas para membros Tier II.</strong>",
-    "aviso": "Apenas para membros Tier II a partir do dia 01/12/2026"
-  },
-  {
-    "id": "live-01dez2026",
-    "tipo": "live",
-    "categoria": "Desenho",
-    "capa": "/images/cronograma/desenhe-comigo-lives.png",
-    "link": "https://www.youtube.com/@desenhandocommack/live",
-    "dataHora": "2026-12-01T19:30:00-03:00",
-    "titulo": "Desenhe Comigo",
-    "descricao": "Continuando o desenho do garoto do patins enquanto a gente bate um papo ao vivo.",
-    "supporters": [
-      "Rikelme"
-    ]
-  },
-  {
-    "id": "live-02dez2026",
-    "tipo": "live",
-    "categoria": "Estudos",
-    "capa": "/images/cronograma/estude-comigo-lives.png",
-    "link": "https://www.youtube.com/@desenhandocommack/live",
-    "dataHora": "2026-12-02T19:30:00-03:00",
-    "titulo": "Estude Comigo",
-    "descricao": "Sessão de estudos ao vivo focada em prática, técnicas de arte e aprendizado."
-  }
-];
+        const programados = {{ hugo.Data.programacao | jsonify | safeJS }};
 
 
 
@@ -4293,61 +4187,11 @@
 
 
 
-    // Load data from agenda.json
-
-    async function loadAgenda() {
-
-      try {
-
-        const response = await fetch("agenda.json?t=" + new Date().getTime());
-
-        if (!response.ok) throw new Error("Não foi possível carregar os dados.");
-
-        const data = await response.json();
-
-
-
-        // Render Atualizado em
-        if (data.atualizado) {
-          const dateParts = data.atualizado.split("/");
-          let dateStr = data.atualizado;
-          if (dateParts.length === 3) {
-            const dateObj = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
-            const weekdays = [
-              "Domingo",
-              "Segunda-feira",
-              "Terça-feira",
-              "Quarta-feira",
-              "Quinta-feira",
-              "Sexta-feira",
-              "Sábado",
-            ];
-            const weekday = weekdays[dateObj.getDay()];
-            dateStr = `${weekday}, ${dateParts[0]}/${dateParts[1]}`;
-          }
-          const el = document.getElementById("atualizado-em");
-          if (el) el.innerText = `Atualizada: ${dateStr}`;
-        }
-
-
-
-        switchTab(activeTab);
-
-      } catch (error) {
-
-        console.error(error);
-
-      }
-
-    }
-
-
-
     // Initialize
 
     window.addEventListener("DOMContentLoaded", () => {
 
-      loadAgenda();
+      switchTab(activeTab);
 
       loadProgramacaoSemana();
 
