@@ -115,15 +115,18 @@
     "link": "https://www.youtube.com/@desenhandocommack/live",
     "dataHora": "2026-12-01T19:30:00-03:00",
     "titulo": "Desenhe Comigo",
-    "descricao": "Live de desenho para rabiscar, praticar e bater um papo ao vivo."
+    "descricao": "Continuando o desenho do garoto do patins enquanto a gente bate um papo ao vivo.",
+    "supporters": [
+      "Rikelme"
+    ]
   },
   {
-    "id": "live-03dez2026",
+    "id": "live-02dez2026",
     "tipo": "live",
     "categoria": "Estudos",
     "capa": "/images/cronograma/estude-comigo-lives.png",
     "link": "https://www.youtube.com/@desenhandocommack/live",
-    "dataHora": "2026-12-03T19:30:00-03:00",
+    "dataHora": "2026-12-02T19:30:00-03:00",
     "titulo": "Estude Comigo",
     "descricao": "Sessão de estudos ao vivo focada em prática, técnicas de arte e aprendizado."
   }
