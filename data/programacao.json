@@ -125,10 +125,13 @@
     "tipo": "live",
     "categoria": "Estudos",
     "capa": "/images/cronograma/estude-comigo-lives.png",
-    "link": "https://www.youtube.com/@desenhandocommack/live",
+    "link": "https://youtube.com/live/Rv_SceRoXoE",
     "dataHora": "2026-12-02T19:30:00-03:00",
     "titulo": "Estude Comigo",
-    "descricao": "Sessão de estudos ao vivo focada em prática, técnicas de arte e aprendizado."
+    "descricao": "Vamos tentar voltar aos estudos, começando a destravar as coisas com gestual.",
+    "supporters": [
+      "Ikazemin"
+    ]
   },
   {
     "id": "video-lineart-lisa-no-krita-04dez2026",
