@@ -7,6 +7,7 @@
     "link": "https://youtube.com/live/-C-rSmtKVSU",
     "dataHora": "2026-11-04T18:30:00-03:00",
     "titulo": "Ajustando a Tia Vtuber, desenhando e conversando",
+    "duration": "2h38min",
     "descricao": "Testando as novas configurações da live enquanto rabisco desenhos aleatórios e converso com o chat."
   },
   {
@@ -27,7 +28,8 @@
     "link": "https://www.youtube.com/@desenhandocommack",
     "dataHora": "2026-11-10T19:30:00-03:00",
     "titulo": "Desenhando cartoons no Krita",
-    "descricao": "desenhando uns cartoons pra manter a atividade e testando a tiahuhus com o chat.",
+    "duration": "2h23min",
+    "descricao": "Desenhando uns cartoons pra manter a atividade e testando a tiahuhus com o chat.",
     "members": [
       "Alexandre_Rib (3º membro)",
       "SeuPedilhi (4º membro)"
@@ -54,6 +56,7 @@
     "link": "https://youtube.com/live/22pdLzBy6eg",
     "dataHora": "2026-11-17T19:30:00-03:00",
     "titulo": "Sketches na grade de perspectiva",
+    "duration": "2h15min",
     "descricao": "Hoje escolhi o personagem Shin Chan pra desenhar num grid de perspectiva. É uma coisa que eu gosto de fazer pra continuar praticando sem precisar ser criativa ao mesmo tempo.",
     "aviso": "Adiada de ontem",
     "members": [
@@ -84,6 +87,7 @@
     "link": "https://youtube.com/live/uO-lRi60e0c",
     "dataHora": "2026-11-25T19:30:00-03:00",
     "titulo": "Sketching tranquilo que pode virar alguma coisa depois",
+    "duration": "2h39min",
     "descricao": "Na tentativa de me manter rabiscando qualquer coisa durante a semana, surgiu um novo carinha que pode ser trabalhado melhor em outro dia. Eu gosto quando surgem coisas com potencial de virar algum projeto ou, pelo menos, uma nova sessão de sketching no futuro, quando eu não estiver muito criativa."
   },
   {
@@ -114,7 +118,8 @@
     "capa": "/images/cronograma/surgindo-um-novo-carinha_parte2-design-de-personagens.png",
     "link": "https://youtube.com/live/FiJslfeV7Gc",
     "dataHora": "2026-12-01T19:30:00-03:00",
-    "titulo": "Desenhe Comigo",
+    "titulo": "Desenhando no Krita - Design de personagem",
+    "duration": "2h14min",
     "descricao": "Continuando o desenho do garoto do patins enquanto a gente bate um papo ao vivo.",
     "supporters": [
       "Rikelme"
@@ -124,17 +129,18 @@
     "id": "live-02dez2026",
     "tipo": "live",
     "categoria": "Estudos",
-    "capa": "/images/cronograma/estude-comigo-lives.png",
+    "capa": "/images/cronograma/estude-comigo-lives-loja-arialon.png",
     "link": "https://youtube.com/live/Rv_SceRoXoE",
     "dataHora": "2026-12-02T19:30:00-03:00",
-    "titulo": "Estude Comigo",
+    "titulo": "Voltando aos estudos desenho + Vendo as camisetas ilustradas do Lony🔎👕",
+    "duration": "1h58min",
     "descricao": "Vamos tentar voltar aos estudos, começando a destravar as coisas com gestual.",
     "supporters": [
       "Ikazemin"
     ],
     "linksExtras": [
       {
-        "texto": "Conhecemos a lojinha do Lony",
+        "texto": "Conhecemos a loja do Lony",
         "url": "https://arialon.com.br/",
         "icone": "storefront"
       }
@@ -157,7 +163,7 @@
     "capa": "/images/cronograma/linha-profissional_membros_1.png",
     "link": "https://www.youtube.com/@desenhandocommack",
     "dataHora": "2026-12-04T11:00:00-03:00",
-    "titulo": "Linha profissional",
+    "titulo": "Além da linha lisa: como deixar sua line art profissional",
     "descricao": "Conteúdo exclusivo para todos os membros (Tier I e II).",
     "aviso": "Exclusivo para membros (Tier I e II)",
     "exclusivoMembros": true

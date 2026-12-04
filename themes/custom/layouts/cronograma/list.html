@@ -124,7 +124,7 @@
 
     box-sizing: border-box;
 
-    overflow-x: hidden;
+    overflow: visible;
 
   }
 
@@ -1758,6 +1758,10 @@
 
   .badge-members {
 
+    position: relative;
+
+    overflow: hidden;
+
     display: inline-flex;
 
     align-items: center;
@@ -1772,17 +1776,56 @@
 
     font-weight: 700;
 
-    background: linear-gradient(135deg, rgba(254, 85, 189, 0.15), rgba(43, 184, 252, 0.12));
+    background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
 
-    color: #db2777;
+    background-size: 240% 240%;
 
-    border: 1px solid rgba(254, 85, 189, 0.35);
+    color: #ffffff;
+
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.4);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 
     cursor: default;
 
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 
     user-select: none;
+
+    animation: foilGradientShift 4.5s ease infinite;
+
+  }
+
+  .badge-members::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -40%;
+
+    left: -130%;
+
+    width: 75%;
+
+    height: 180%;
+
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.18) 32%,
+      rgba(255, 255, 255, 0.82) 50%,
+      rgba(186, 230, 253, 0.5) 62%,
+      rgba(255, 255, 255, 0) 100%
+    );
+
+    transform: skewX(-22deg);
+
+    pointer-events: none;
+
+    animation: foilShimmerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 
   }
 
@@ -1790,11 +1833,9 @@
 
   .badge-members:hover {
 
-    background: linear-gradient(135deg, rgba(254, 85, 189, 0.25), rgba(43, 184, 252, 0.2));
+    filter: brightness(1.08);
 
-    border-color: rgba(254, 85, 189, 0.6);
-
-    box-shadow: 0 2px 6px rgba(254, 85, 189, 0.2);
+    box-shadow: 0 3px 10px rgba(219, 39, 119, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 
   }
 
@@ -2368,7 +2409,7 @@
 
       padding: 12px 8px !important;
 
-      overflow-x: hidden !important;
+      overflow: visible !important;
 
     }
 
@@ -2390,7 +2431,7 @@
 
       max-width: 100% !important;
 
-      overflow-x: hidden !important;
+      overflow: visible !important;
 
     }
 
@@ -2640,6 +2681,8 @@
 
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
 
+      align-items: start;
+
     }
 
   }
@@ -2673,6 +2716,10 @@
     flex-direction: column;
 
     min-height: 120px;
+
+    min-width: 0;
+
+    box-sizing: border-box;
 
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
@@ -2772,9 +2819,9 @@
 
   .cal-dia-card.hoje {
 
-    border-color: var(--brand-blue, #2bb8fc);
+    border: 2px solid var(--brand-blue, #2bb8fc);
 
-    box-shadow: 0 0 0 1px var(--brand-blue, #2bb8fc);
+    box-shadow: 0 4px 14px rgba(43, 184, 252, 0.16);
 
   }
 
@@ -2868,6 +2915,8 @@
 
     margin-top: 2px;
 
+    min-width: 0;
+
     position: relative;
 
   }
@@ -2879,12 +2928,12 @@
   }
 
   .cal-titulo-tooltip {
-    display: none;
+    visibility: hidden;
     opacity: 0;
     position: absolute;
     bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
+    left: var(--cal-tooltip-left, 0px);
+    transform: translateY(4px);
     background-color: #1e293b;
     color: #f8fafc;
     padding: 8px 12px;
@@ -2897,37 +2946,47 @@
     overflow-wrap: break-word;
     width: max-content;
     min-width: 140px;
-    max-width: 240px;
+    max-width: min(240px, calc(100vw - 24px));
+    box-sizing: border-box;
     text-align: center;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.15);
     z-index: 999999;
     pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
   }
 
   .cal-titulo-tooltip::after {
     content: "";
     position: absolute;
     top: 100%;
-    left: 50%;
+    left: var(--cal-arrow-left, 50%);
     transform: translateX(-50%);
     border-width: 6px;
     border-style: solid;
     border-color: #1e293b transparent transparent transparent;
   }
 
-  .cal-dia-card:hover {
-    z-index: 50 !important;
+  .cal-dia-card:hover,
+  .cal-dia-card:has(.tooltip-open) {
+    z-index: 80 !important;
   }
 
-  .cal-item-evento:hover {
-    z-index: 60 !important;
+  .cal-item-evento:hover,
+  .cal-item-evento:has(.tooltip-open) {
+    z-index: 90 !important;
   }
 
   .cal-item-evento:hover .cal-titulo-tooltip {
-    display: block;
+    visibility: visible;
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
+  }
+
+  .cal-item-evento:has(.cal-info-membro-wrapper:hover) .cal-titulo-tooltip,
+  .cal-item-evento:has(.cal-info-membro-wrapper.tooltip-open) .cal-titulo-tooltip {
+    visibility: hidden !important;
+    opacity: 0 !important;
   }
 
 
@@ -2953,12 +3012,28 @@
   /* Borda gradiente 4px (mesmas cores do botão Cronograma) para capas com tag de membros */
   .cal-thumb-wrap.thumb-membros-border,
   .historico-thumb.thumb-membros-border {
-    border: 4px solid transparent;
+    padding: 4px;
+    border: none;
     border-radius: 10px;
-    background: linear-gradient(#000, #000) padding-box,
-                linear-gradient(135deg, #2bb8fc, #fe55bd) border-box;
+    background: linear-gradient(135deg, #2bb8fc, #fe55bd);
     box-sizing: border-box;
     box-shadow: 0 4px 14px rgba(254, 85, 189, 0.25), 0 2px 8px rgba(43, 184, 252, 0.2);
+  }
+
+  .cal-thumb-wrap.thumb-membros-border img,
+  .historico-thumb.thumb-membros-border img {
+    border-radius: 6px;
+  }
+
+  .cal-thumb-wrap.thumb-membros-border .cal-thumb-overlay-concluido {
+    inset: 4px;
+    border-radius: 6px;
+  }
+
+  .cal-thumb-wrap.thumb-membros-border .cal-tag-tipo,
+  .historico-thumb.thumb-membros-border .thumb-tag-tipo {
+    top: 8px;
+    left: 8px;
   }
 
 
@@ -3065,12 +3140,73 @@
 
   }
 
-  .cal-tag-tipo.tag-tier2 {
-    background: linear-gradient(135deg, #7c3aed, #db2777) !important;
+  .cal-tag-tipo.tag-tier2,
+  .thumb-tag-tipo.tag-tier2 {
+    position: absolute;
+    overflow: hidden;
+    background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%) !important;
+    background-size: 240% 240% !important;
     color: #ffffff !important;
-    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45) !important;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     font-size: 0.58rem !important;
-    padding: 2px 6px !important;
+    padding: 2px 7px !important;
+    z-index: 3;
+    animation: foilGradientShift 4.5s ease infinite;
+  }
+
+  .cal-tag-tipo.tag-tier2::before,
+  .thumb-tag-tipo.tag-tier2::before,
+  .cal-info-membro-btn::before,
+  .cal-info-tooltip-btn::before,
+  .historico-tier-btn::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -130%;
+    width: 75%;
+    height: 180%;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.18) 32%,
+      rgba(255, 255, 255, 0.82) 50%,
+      rgba(186, 230, 253, 0.5) 62%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-22deg);
+    pointer-events: none;
+    animation: foilShimmerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes foilGradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes foilShimmerSweep {
+    0% { left: -130%; }
+    45% { left: 165%; }
+    100% { left: 165%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cal-tag-tipo.tag-tier2,
+    .cal-tag-tipo.tag-tier2::before,
+    .thumb-tag-tipo.tag-tier2,
+    .thumb-tag-tipo.tag-tier2::before,
+    .cal-info-membro-btn,
+    .cal-info-membro-btn::before,
+    .cal-info-tooltip-btn,
+    .cal-info-tooltip-btn::before,
+    .historico-tier-btn,
+    .historico-tier-btn::before,
+    .badge-members,
+    .badge-members::before {
+      animation: none;
+    }
   }
 
   .cal-tag-aviso {
@@ -3096,6 +3232,8 @@
   }
 
   .cal-info-membro-btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3104,12 +3242,16 @@
     border-radius: 9999px;
     font-size: 0.64rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #fe55bd, #2bb8fc);
+    background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
+    background-size: 240% 240%;
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(254, 85, 189, 0.35);
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     line-height: 1.2;
     user-select: none;
     transition: transform 0.2s, box-shadow 0.2s;
+    animation: foilGradientShift 4.5s ease infinite;
   }
 
   .cal-info-membro-btn .material-symbols-rounded {
@@ -3124,12 +3266,12 @@
   }
 
   .cal-info-tooltip {
-    display: none;
+    visibility: hidden;
     opacity: 0;
     position: absolute;
     bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
+    left: var(--cal-tooltip-left, 0px);
+    transform: translateY(4px);
     background-color: #1e293b;
     color: #f8fafc;
     padding: 9px 12px;
@@ -3141,30 +3283,47 @@
     word-break: normal;
     overflow-wrap: break-word;
     width: max-content;
-    max-width: 230px;
+    max-width: min(230px, calc(100vw - 24px));
+    box-sizing: border-box;
     text-align: center;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.15);
     z-index: 999999;
-    pointer-events: auto;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+
+  /* Ponte invisível para o mouse não perder o hover ao subir do botão Info para o botão Virar Membro */
+  .cal-info-tooltip::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
   }
 
   .cal-info-tooltip-btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
     margin-top: 6px;
-    padding: 3px 8px;
-    background: linear-gradient(135deg, #7c3aed, #db2777);
+    padding: 3px 9px;
+    background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
+    background-size: 240% 240%;
     color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 9999px;
     font-size: 10px;
     font-weight: 700;
     text-decoration: none !important;
-    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.4);
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     transition: transform 0.15s ease, filter 0.15s ease;
+    animation: foilGradientShift 4.5s ease infinite;
   }
 
   .cal-info-tooltip-btn:hover {
@@ -3191,19 +3350,25 @@
   }
 
   .historico-tier-btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    padding: 2px 7px;
-    background: linear-gradient(135deg, #7c3aed, #db2777);
+    padding: 2px 8px;
+    background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
+    background-size: 240% 240%;
     color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 9999px;
     font-size: 10px;
     font-weight: 700;
     line-height: 1.2;
     text-decoration: none !important;
-    box-shadow: 0 1px 6px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     transition: transform 0.15s ease, filter 0.15s ease;
+    animation: foilGradientShift 4.5s ease infinite;
   }
 
   .historico-tier-btn:hover {
@@ -3250,17 +3415,19 @@
     content: "";
     position: absolute;
     top: 100%;
-    left: 50%;
+    left: var(--cal-arrow-left, 50%);
     transform: translateX(-50%);
     border-width: 5px;
     border-style: solid;
     border-color: #1e293b transparent transparent transparent;
   }
 
-  .cal-info-membro-wrapper:hover .cal-info-tooltip {
-    display: block;
+  .cal-info-membro-wrapper:hover .cal-info-tooltip,
+  .cal-info-membro-wrapper.tooltip-open .cal-info-tooltip {
+    visibility: visible;
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
 
@@ -4124,7 +4291,7 @@
                 histCard.innerHTML = `
 
                   <div class="historico-thumb ${ehVideoMembrosHist ? 'thumb-membros-border' : ''}">
-                    <span class="thumb-tag-tipo ${item.tipo === 'video' ? 'tag-video' : ''}">${item.tipo === 'video' ? 'Vídeo' : 'Live'}</span>
+                    <span class="thumb-tag-tipo ${ehVideoMembrosHist ? 'tag-tier2' : (item.tipo === 'video' ? 'tag-video' : '')}">${ehVideoMembrosHist ? '⭐ Membros' : (item.tipo === 'video' ? 'Vídeo' : 'Live')}</span>
                     <img src="${item.capa}" alt="${item.titulo}" onerror="this.onerror=null; this.src='/images/agenda-lives.png';">
 
                     <div class="proxima-platform-logo">
@@ -4141,6 +4308,12 @@
 
                       <div class="historico-status-row">
                         <span class="historico-meta">${diaFormatado} (${diaSemana}) • YouTube</span>
+                        ${item.duration ? `
+                          <span class="badge-duration">
+                            <span class="material-symbols-rounded">schedule</span>
+                            ${item.duration}
+                          </span>
+                        ` : ''}
                         ${item.supporters && item.supporters.length > 0 ? `
                           <div class="supporters-wrapper">
                             <span class="badge-supporters">
@@ -4299,14 +4472,71 @@
           tooltip.style.setProperty("--arrow-left", `${arrowLeft}px`);
         };
 
+        const adjustCalTooltip = (wrapper, tooltipSelector) => {
+          if (!wrapper) return;
+          const tooltip = wrapper.querySelector(tooltipSelector);
+          if (!tooltip) return;
+
+          const wrapRect = wrapper.getBoundingClientRect();
+          const tooltipRect = tooltip.getBoundingClientRect();
+          const tooltipWidth = tooltipRect.width || tooltip.offsetWidth || 200;
+
+          const padding = 12;
+          const minLeftBound = padding;
+          const maxRightBound = window.innerWidth - padding;
+
+          // Tenta centralizar sobre o wrapper e limita estritamente dentro da largura da tela
+          const idealLeftInViewport = wrapRect.left + (wrapRect.width / 2) - (tooltipWidth / 2);
+          const clampedLeftInViewport = Math.max(minLeftBound, Math.min(maxRightBound - tooltipWidth, idealLeftInViewport));
+          const offsetLeft = clampedLeftInViewport - wrapRect.left;
+
+          // Seta sempre apontando para o centro do botão/card
+          const anchorCenter = (wrapRect.left + wrapRect.width / 2) - clampedLeftInViewport;
+          const arrowLeft = Math.max(12, Math.min(tooltipWidth - 12, anchorCenter));
+
+          tooltip.style.setProperty("--cal-tooltip-left", `${offsetLeft}px`);
+          tooltip.style.setProperty("--cal-arrow-left", `${arrowLeft}px`);
+        };
+
         const handleInteraction = (e) => {
-          const wrapper = e.target.closest && e.target.closest(".supporters-wrapper, .members-wrapper, .gifts-wrapper");
-          if (wrapper) adjustTooltip(wrapper);
+          const histWrapper = e.target.closest && e.target.closest(".supporters-wrapper, .members-wrapper, .gifts-wrapper");
+          if (histWrapper) adjustTooltip(histWrapper);
+
+          const infoWrapper = e.target.closest && e.target.closest(".cal-info-membro-wrapper");
+          if (infoWrapper) adjustCalTooltip(infoWrapper, ".cal-info-tooltip");
+
+          const eventoItem = e.target.closest && e.target.closest(".cal-item-evento");
+          if (eventoItem) adjustCalTooltip(eventoItem, ".cal-titulo-tooltip");
         };
 
         document.addEventListener("mouseenter", handleInteraction, true);
         document.addEventListener("pointerenter", handleInteraction, true);
         document.addEventListener("touchstart", handleInteraction, { capture: true, passive: true });
+
+        // Suporte a toque/clique no botão Info (mobile e desktop) sem disparar link do card
+        document.addEventListener("click", (e) => {
+          const infoBtn = e.target.closest && e.target.closest(".cal-info-membro-btn");
+          if (infoBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const wrapper = infoBtn.closest(".cal-info-membro-wrapper");
+            const wasOpen = wrapper.classList.contains("tooltip-open");
+            document.querySelectorAll(".cal-info-membro-wrapper.tooltip-open").forEach(el => el.classList.remove("tooltip-open"));
+            if (!wasOpen) {
+              wrapper.classList.add("tooltip-open");
+              adjustCalTooltip(wrapper, ".cal-info-tooltip");
+            }
+            return;
+          }
+
+          if (!e.target.closest || !e.target.closest(".cal-info-membro-wrapper")) {
+            document.querySelectorAll(".cal-info-membro-wrapper.tooltip-open").forEach(el => el.classList.remove("tooltip-open"));
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          document.querySelectorAll(".cal-info-membro-wrapper.tooltip-open").forEach(el => adjustCalTooltip(el, ".cal-info-tooltip"));
+        });
       }
 
       setupTooltipPositioning();

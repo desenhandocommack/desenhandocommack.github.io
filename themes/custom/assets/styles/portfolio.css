@@ -493,26 +493,32 @@
   font-size: 1.25rem;
 }
 
-/* Botão de Membros Tier II no Lightbox */
+/* Botão de Membros Tier II no Lightbox (Efeito Foil Holográfico) */
 .lightbox-tier-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #7c3aed, #db2777);
+  background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
+  background-size: 240% 240%;
   color: #ffffff;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   padding: 0.6rem 1.4rem;
   border-radius: 9999px;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.88rem;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  animation: portfolioFoilShift 4.5s ease infinite;
 }
 
 .lightbox-tier-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(219, 39, 119, 0.6);
-  filter: brightness(1.1);
+  box-shadow: 0 8px 25px rgba(219, 39, 119, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  filter: brightness(1.08);
   color: #ffffff;
 }
 
@@ -525,13 +531,16 @@
   color: #fde047;
 }
 
-/* Badge no card do portfólio para Membros Tier II */
+/* Badge no card do portfólio para Membros Tier II (Efeito Foil Holográfico) */
 .portfolio-item-tier-badge {
   position: absolute;
+  overflow: hidden;
   top: 1rem;
   right: 1rem;
-  background: linear-gradient(135deg, #7c3aed, #db2777);
+  background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
+  background-size: 240% 240%;
   color: #ffffff;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
   padding: 4px 10px;
   border-radius: 9999px;
   font-size: 0.75rem;
@@ -540,14 +549,57 @@
   align-items: center;
   gap: 5px;
   z-index: 10;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: portfolioFoilShift 4.5s ease infinite;
+}
+
+.lightbox-tier-btn::before,
+.portfolio-item-tier-badge::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -130%;
+  width: 75%;
+  height: 180%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.18) 32%,
+    rgba(255, 255, 255, 0.82) 50%,
+    rgba(186, 230, 253, 0.5) 62%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  animation: portfolioFoilSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes portfolioFoilShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes portfolioFoilSweep {
+  0% { left: -130%; }
+  45% { left: 165%; }
+  100% { left: 165%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-tier-btn,
+  .lightbox-tier-btn::before,
+  .portfolio-item-tier-badge,
+  .portfolio-item-tier-badge::before {
+    animation: none;
+  }
 }
 
 .portfolio-item:hover .portfolio-item-tier-badge {
   transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(219, 39, 119, 0.65);
+  box-shadow: 0 6px 16px rgba(219, 39, 119, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .portfolio-item-tier-badge .material-symbols-rounded {
