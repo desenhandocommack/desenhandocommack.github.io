@@ -6,7 +6,7 @@
 
 
 
-<div class="portfolio-container" style="max-width: 1410px; margin: 0 auto; padding-top: 1.5rem; padding-bottom: 0">
+<div class="portfolio-container" style="max-width: 1410px; width: 100%; margin: 0 auto; padding-top: 1.5rem; padding-bottom: 0; box-sizing: border-box">
 
   <section class="portfolio-hero" style="padding: 2rem 2rem; margin-bottom: 1rem">
 
@@ -120,7 +120,7 @@
 
     gap: 20px;
 
-    padding: 20px;
+    padding: 1.25rem 1.5rem;
 
     box-sizing: border-box;
 
@@ -188,9 +188,7 @@
 
     width: 100%;
 
-    max-width: 1200px;
-
-    /* Expandido de 38rem (~600px) para 1200px para excelente aproveitamento no desktop */
+    max-width: 100%;
 
     margin: 0 auto;
 
@@ -206,7 +204,7 @@
 
       width: 100% !important;
 
-      max-width: 900px !important;
+      max-width: 100% !important;
 
     }
 
@@ -272,9 +270,9 @@
 
     .container {
 
-      width: 900px !important;
+      width: 100% !important;
 
-      /* Força a largura exata de 900px em telas grandes para evitar oscilação de abas */
+      max-width: 100% !important;
 
     }
 
@@ -2868,6 +2866,12 @@
 
   }
 
+  .cal-item-evento + .cal-item-evento {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(23, 54, 87, 0.14);
+  }
+
   .cal-titulo-tooltip {
     display: none;
     opacity: 0;
@@ -3950,11 +3954,14 @@
 
                 const ehPassado = agora >= evDate;
 
-                // Regra para vídeos temporários que viram Tier II (ex: domingo 29/11 até segunda, na terça vira exclusivo Tier II)
+                // Regra para vídeos exclusivos de membros ou temporários que viram Tier II
                 let tagTexto = (ev.tipo === 'video' ? 'Vídeo' : 'Live');
                 let tagClasse = (ev.tipo === 'video' ? 'tag-video' : '');
 
-                if (ehPassado) {
+                if (ev.exclusivoMembros) {
+                  tagTexto = '⭐ Membros';
+                  tagClasse = 'tag-tier2';
+                } else if (ehPassado) {
                   const dataTerçaBloqueio = new Date("2026-12-01T00:00:00-03:00");
                   if ((ev.id === "video-fanart-em-3d-parte2-28nov2026" || ev.id === "video-fanart-em-3d-parte2-29nov2026") && agora >= dataTerçaBloqueio) {
                     tagTexto = '⭐ Membros Tier II';
@@ -3968,8 +3975,8 @@
                 // Ajuste de aviso / tooltip de informação
                 let avisoHtml = '';
                 if (ev.aviso) {
-                  // Se for o aviso de membros Tier II, renderiza o botão de informações com o símbolo do Seja Membro (stars) e tooltip
-                  if (ev.aviso.includes("Tier II")) {
+                  // Se for o aviso de membros / Tier II, renderiza o botão de informações com o símbolo do Seja Membro (stars) e tooltip
+                  if (ev.exclusivoMembros || ev.aviso.includes("Tier II") || ev.aviso.toLowerCase().includes("membros")) {
                     avisoHtml = `
                       <div class="cal-info-membro-wrapper" onclick="event.stopPropagation()">
                         <span class="cal-info-membro-btn" title="Informações de membros">
@@ -3990,7 +3997,7 @@
                   }
                 }
 
-                const ehVideoMembros = tagClasse === 'tag-tier2' || (ev.aviso && ev.aviso.includes("Tier II")) || (ev.descricao && ev.descricao.includes("Tier II"));
+                const ehVideoMembros = Boolean(ev.exclusivoMembros) || tagClasse === 'tag-tier2' || (ev.aviso && (ev.aviso.includes("Tier II") || ev.aviso.toLowerCase().includes("membros"))) || (ev.descricao && ev.descricao.includes("Tier II"));
 
                 eventosHtml += `
 
@@ -4077,7 +4084,7 @@
 
                 histCard.className = "historico-card";
 
-                const ehVideoMembrosHist = (item.aviso && item.aviso.includes("Tier II")) || (item.descricao && item.descricao.includes("Tier II"));
+                const ehVideoMembrosHist = Boolean(item.exclusivoMembros) || (item.aviso && (item.aviso.includes("Tier II") || item.aviso.toLowerCase().includes("membros"))) || (item.descricao && item.descricao.includes("Tier II"));
 
                 histCard.innerHTML = `
 
@@ -4155,8 +4162,8 @@
                       <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 
                         ${item.categoria ? `<span class="badge-category">${item.categoria}</span>` : ''}
-                        ${item.descricao && item.descricao.includes("Tier II") ? `
-                          <a href="https://www.youtube.com/channel/UC6YRUJ8u87onWYaVjFiSbCw/join" target="_blank" rel="noopener noreferrer" class="historico-tier-btn" title="Apenas para membros Tier II">
+                        ${ehVideoMembrosHist ? `
+                          <a href="https://www.youtube.com/channel/UC6YRUJ8u87onWYaVjFiSbCw/join" target="_blank" rel="noopener noreferrer" class="historico-tier-btn" title="${item.aviso || 'Apenas para membros Tier II'}">
                             <span class="material-symbols-rounded">stars</span>
                             Virar Membro
                           </a>

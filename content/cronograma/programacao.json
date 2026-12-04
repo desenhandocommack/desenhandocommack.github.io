@@ -142,5 +142,17 @@
     "dataHora": "2026-12-04T11:00:00-03:00",
     "titulo": "Lineart lisa no Krita: estabilizador e pincel certo",
     "descricao": "Não adianta lutar contra a mesa digitalizadora se a configuração da ferramenta não estiver ajudando. Nesse vídeo eu trouxe 5 dicas que te ajudam a conseguir uma line art lisa, firme e sem tremidas usando o Krita."
+  },
+  {
+    "id": "video-linha-profissional-membros-04dez2026",
+    "tipo": "video",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/linha-profissional_membros_1.png",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2026-12-04T11:00:00-03:00",
+    "titulo": "Linha profissional",
+    "descricao": "Conteúdo exclusivo para todos os membros (Tier I e II).",
+    "aviso": "Exclusivo para membros (Tier I e II)",
+    "exclusivoMembros": true
   }
 ]
