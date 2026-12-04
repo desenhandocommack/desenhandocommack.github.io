@@ -248,13 +248,14 @@ a.ferr-card:hover .ferr-card-cta {
   margin: 0 0 1rem;
 }
 
+.ferr-article ul,
 .ferr-article ol {
-  padding-left: 1.3rem;
-  margin: 0 0 1rem;
+  padding-left: 1.65rem;
+  margin: 0 0 1.1rem;
 }
 
 .ferr-article li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
 }
 
 .ferr-faq-item {
@@ -262,15 +263,36 @@ a.ferr-card:hover .ferr-card-cta {
   border: 1px solid rgba(23, 54, 87, 0.08);
   border-radius: 12px;
   margin-bottom: 10px;
-  padding: 0 18px;
+  padding: 0 20px;
 }
 
 .ferr-faq-item summary {
   cursor: pointer;
-  padding: 14px 0;
+  padding: 15px 0;
   font-weight: 700;
   color: #173657;
-  list-style-position: outside;
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ferr-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ferr-faq-item summary::before {
+  content: "▸";
+  flex: 0 0 auto;
+  color: #2bb8fc;
+  font-size: 0.95em;
+  line-height: 1.5;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.ferr-faq-item[open] summary::before {
+  transform: rotate(90deg);
+  color: #fe55bd;
 }
 
 .ferr-faq-item[open] summary {
@@ -278,7 +300,7 @@ a.ferr-card:hover .ferr-card-cta {
 }
 
 .ferr-faq-item p {
-  margin: 0 0 14px;
+  margin: 0 0 16px 22px;
   color: #475569;
 }
 
@@ -911,7 +933,8 @@ a.ferr-card:hover .ferr-card-cta {
 @media (max-width: 780px) {
   .ferr-promo {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 16px;
     padding: 18px;
   }
@@ -919,19 +942,35 @@ a.ferr-card:hover .ferr-card-cta {
   .ferr-promo-thumb {
     flex: none;
     width: 100%;
-    max-width: 320px;
+    max-width: none;
+  }
+
+  .ferr-promo-icon {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+
+  .ferr-promo-icon .material-symbols-rounded {
+    font-size: 64px;
+  }
+
+  .ferr-promo-body {
+    width: 100%;
   }
 
   .ferr-promo-actions {
     width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
+    gap: 10px;
   }
 
   .ferr-promo-btn {
-    flex: 1 1 auto;
+    width: 100%;
+    box-sizing: border-box;
   }
 }
 

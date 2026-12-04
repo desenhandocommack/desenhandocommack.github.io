@@ -77,10 +77,24 @@
 
     menuToggle.addEventListener("click", () => {
       const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", !isExpanded);
-      menuToggle.classList.toggle("open");
-      menu.classList.toggle("active");
-      mainNav.classList.toggle("fixed");
+      const willOpen = !isExpanded;
+      menuToggle.setAttribute("aria-expanded", String(willOpen));
+      menuToggle.classList.toggle("open", willOpen);
+      menu.classList.toggle("active", willOpen);
+      mainNav.classList.toggle("fixed", willOpen);
+      document.documentElement.classList.toggle("menu-open", willOpen);
+      document.body.classList.toggle("menu-open", willOpen);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768 && document.body.classList.contains("menu-open")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.classList.remove("open");
+        menu.classList.remove("active");
+        mainNav.classList.remove("fixed");
+        document.documentElement.classList.remove("menu-open");
+        document.body.classList.remove("menu-open");
+      }
     });
 
     // MARCAR LINK ATIVO

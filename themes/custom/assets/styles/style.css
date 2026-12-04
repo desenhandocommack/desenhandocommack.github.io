@@ -11,6 +11,13 @@ body {
   overflow-x: hidden;
 }
 
+html.menu-open,
+body.menu-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
 body {
   font-family: "Montserrat", sans-serif;
   background-color: var(--color-bg);
@@ -1185,6 +1192,9 @@ kbd {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
 
   /* Links maiores para o menu fullscreen */
