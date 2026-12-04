@@ -131,6 +131,13 @@
     "descricao": "Vamos tentar voltar aos estudos, começando a destravar as coisas com gestual.",
     "supporters": [
       "Ikazemin"
+    ],
+    "linksExtras": [
+      {
+        "texto": "Conhecemos a lojinha do Lony",
+        "url": "https://arialon.com.br/",
+        "icone": "storefront"
+      }
     ]
   },
   {

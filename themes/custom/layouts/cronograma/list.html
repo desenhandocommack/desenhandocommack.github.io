@@ -278,6 +278,12 @@
 
   }
 
+  #tab-historico {
+    max-width: 900px;
+    width: 100%;
+    margin: 16px auto 0 auto;
+  }
+
 
 
   .container > * + * {
@@ -3211,6 +3217,35 @@
     color: #fde047;
   }
 
+  .historico-extra-tag-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: linear-gradient(135deg, rgba(43, 184, 252, 0.14), rgba(254, 85, 189, 0.14));
+    color: #0369a1 !important;
+    border: 1px solid rgba(43, 184, 252, 0.4);
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .historico-extra-tag-btn:hover {
+    background: linear-gradient(135deg, #2bb8fc, #fe55bd);
+    color: #ffffff !important;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(43, 184, 252, 0.35);
+  }
+
+  .historico-extra-tag-btn .material-symbols-rounded {
+    font-size: 12px;
+    line-height: 1;
+  }
+
   .cal-info-tooltip::after {
     content: "";
     position: absolute;
@@ -4168,6 +4203,13 @@
                             Virar Membro
                           </a>
                         ` : ''}
+                        ${item.linksExtras && item.linksExtras.length > 0 ? item.linksExtras.map(extra => `
+                          <a href="${extra.url}" target="_blank" rel="noopener noreferrer" class="historico-extra-tag-btn" title="Visitar ${extra.url}">
+                            <span class="material-symbols-rounded">${extra.icone || 'open_in_new'}</span>
+                            ${extra.texto}
+                            <span class="material-symbols-rounded" style="font-size: 10px; opacity: 0.85;">open_in_new</span>
+                          </a>
+                        `).join('') : ''}
 
                       </div>
 
