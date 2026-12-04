@@ -125,26 +125,33 @@
   color: #fe55bd;
 }
 
-/* Botões Customizados */
+/* Botões Customizados (Efeito Foil Holográfico) */
 .btn-clube-join {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(135deg, #fe55bd 0%, #2bb8fc 100%);
+  background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
+  background-size: 240% 240%;
   color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   font-weight: 700;
   font-size: 1.05rem;
   padding: 0.95rem 2.4rem;
   border-radius: 9999px;
   text-decoration: none;
-  box-shadow: 0 4px 20px rgba(254, 85, 189, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  animation: clubeFoilShift 4.5s ease infinite;
 }
 
 .btn-clube-join:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 25px rgba(254, 85, 189, 0.55);
+  box-shadow: 0 6px 25px rgba(219, 39, 119, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  filter: brightness(1.06);
 }
 
 .btn-clube-sec {
@@ -234,14 +241,17 @@
 }
 
 .tier-card.tier-featured {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-  border: 2px solid #2bb8fc;
-  box-shadow: 0 10px 30px rgba(43, 184, 252, 0.14);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) padding-box,
+    linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%) border-box;
+  background-size: 100% 100%, 240% 240%;
+  border: 2.5px solid transparent;
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.18), 0 4px 14px rgba(43, 184, 252, 0.14);
+  animation: clubeFoilShift 4.5s ease infinite;
 }
 
 .tier-card.tier-featured:hover {
-  border-color: #fe55bd;
-  box-shadow: 0 14px 35px rgba(254, 85, 189, 0.2);
+  box-shadow: 0 14px 36px rgba(219, 39, 119, 0.26), 0 6px 18px rgba(43, 184, 252, 0.2);
 }
 
 .tier-ribbon {
@@ -386,14 +396,64 @@
 }
 
 .tier-btn.btn-primary {
-  background: linear-gradient(135deg, #2bb8fc 0%, #fe55bd 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
+  background-size: 240% 240%;
   color: #ffffff !important;
-  box-shadow: 0 4px 15px rgba(43, 184, 252, 0.3);
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  animation: clubeFoilShift 4.5s ease infinite;
 }
 
 .tier-btn.btn-primary:hover {
-  box-shadow: 0 6px 20px rgba(254, 85, 189, 0.45);
+  box-shadow: 0 6px 22px rgba(219, 39, 119, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.btn-clube-join::before,
+.tier-btn.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -130%;
+  width: 65%;
+  height: 180%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 32%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(186, 230, 253, 0.48) 62%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  animation: clubeFoilSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes clubeFoilShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes clubeFoilSweep {
+  0% { left: -130%; }
+  45% { left: 165%; }
+  100% { left: 165%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-clube-join,
+  .btn-clube-join::before,
+  .tier-btn.btn-primary,
+  .tier-btn.btn-primary::before,
+  .tier-card.tier-featured {
+    animation: none;
+  }
 }
 
 /* ==========================================================================

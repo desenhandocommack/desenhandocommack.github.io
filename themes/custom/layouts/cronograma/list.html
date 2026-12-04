@@ -3009,31 +3009,63 @@
 
   }
 
-  /* Borda gradiente 4px (mesmas cores do botão Cronograma) para capas com tag de membros */
+  /* Borda gradiente 4px com efeito Foil Holográfico para capas de membros */
   .cal-thumb-wrap.thumb-membros-border,
   .historico-thumb.thumb-membros-border {
     padding: 4px;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg, #2bb8fc, #fe55bd);
+    background: linear-gradient(125deg, #6d28d9 0%, #db2777 30%, #2bb8fc 58%, #9333ea 82%, #f472b6 100%);
+    background-size: 240% 240%;
     box-sizing: border-box;
-    box-shadow: 0 4px 14px rgba(254, 85, 189, 0.25), 0 2px 8px rgba(43, 184, 252, 0.2);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35), 0 2px 10px rgba(43, 184, 252, 0.25);
+    animation: foilGradientShift 4.5s ease infinite;
+  }
+
+  .cal-thumb-wrap.thumb-membros-border::before,
+  .historico-thumb.thumb-membros-border::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -130%;
+    width: 65%;
+    height: 180%;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.22) 32%,
+      rgba(255, 255, 255, 0.88) 50%,
+      rgba(186, 230, 253, 0.55) 62%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-22deg);
+    pointer-events: none;
+    z-index: 1;
+    animation: foilShimmerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
   .cal-thumb-wrap.thumb-membros-border img,
   .historico-thumb.thumb-membros-border img {
+    position: relative;
+    z-index: 2;
     border-radius: 6px;
   }
 
   .cal-thumb-wrap.thumb-membros-border .cal-thumb-overlay-concluido {
     inset: 4px;
     border-radius: 6px;
+    z-index: 3;
   }
 
   .cal-thumb-wrap.thumb-membros-border .cal-tag-tipo,
   .historico-thumb.thumb-membros-border .thumb-tag-tipo {
     top: 8px;
     left: 8px;
+    z-index: 4;
+  }
+
+  .historico-thumb.thumb-membros-border .proxima-platform-logo {
+    z-index: 4;
   }
 
 
@@ -3197,6 +3229,10 @@
     .cal-tag-tipo.tag-tier2::before,
     .thumb-tag-tipo.tag-tier2,
     .thumb-tag-tipo.tag-tier2::before,
+    .cal-thumb-wrap.thumb-membros-border,
+    .cal-thumb-wrap.thumb-membros-border::before,
+    .historico-thumb.thumb-membros-border,
+    .historico-thumb.thumb-membros-border::before,
     .cal-info-membro-btn,
     .cal-info-membro-btn::before,
     .cal-info-tooltip-btn,
@@ -3206,6 +3242,125 @@
     .badge-members,
     .badge-members::before {
       animation: none;
+    }
+  }
+
+  /* ============ Filtros do Histórico ============ */
+  .historico-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .hist-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--slate-700);
+    background: #ffffff;
+    border: 1px solid rgba(23, 54, 87, 0.12);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(23, 54, 87, 0.04);
+  }
+
+  .hist-filter-btn:hover {
+    border-color: rgba(43, 184, 252, 0.55);
+    color: var(--brand-blue-dark);
+    transform: translateY(-1px);
+  }
+
+  .hist-filter-btn.active {
+    background: linear-gradient(135deg, #2bb8fc, #fe55bd);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(254, 85, 189, 0.28);
+  }
+
+  .hist-filter-btn.filter-membro.active {
+    background: linear-gradient(125deg, #6d28d9 0%, #db2777 45%, #2bb8fc 100%);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+  }
+
+  .historico-empty-filter {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--slate-500);
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px dashed rgba(23, 54, 87, 0.15);
+    border-radius: 14px;
+    margin-top: 8px;
+  }
+
+  /* ============ Botão discreto de Voltar ao Topo no Histórico ============ */
+  .historico-back-to-top {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(23, 54, 87, 0.12);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--slate-700);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .historico-back-to-top.visible {
+    opacity: 0.9;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .historico-back-to-top:hover {
+    opacity: 1;
+    background: linear-gradient(135deg, #2bb8fc, #fe55bd);
+    color: #ffffff;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(254, 85, 189, 0.3);
+  }
+
+  .historico-back-to-top .material-symbols-rounded {
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  @media (max-width: 768px) {
+    .historico-filters {
+      gap: 6px;
+    }
+
+    .hist-filter-btn {
+      padding: 5px 10px;
+      font-size: 10.5px;
+    }
+
+    .historico-back-to-top {
+      bottom: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
     }
   }
 
@@ -3678,6 +3833,15 @@
 
       <div id="tab-historico" class="tab-content">
 
+        <div class="historico-filters" id="historico-filters" role="group" aria-label="Filtrar histórico">
+          <button type="button" class="hist-filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="hist-filter-btn" data-filter="video-publico">Vídeos Públicos</button>
+          <button type="button" class="hist-filter-btn filter-membro" data-filter="membros-todos">⭐ Todos os Membros</button>
+          <button type="button" class="hist-filter-btn filter-membro" data-filter="membros-tier1">⭐ Membros Tier I</button>
+          <button type="button" class="hist-filter-btn filter-membro" data-filter="membros-tier2">⭐ Membros Tier II</button>
+          <button type="button" class="hist-filter-btn" data-filter="live">Lives</button>
+        </div>
+
         <div id="historico-list">
 
           {{ range hugo.Data.lives.history }}
@@ -3718,7 +3882,7 @@
 
 
 
-            <div class="historico-card">
+            <div class="historico-card" data-hist-filter="live">
 
               <!-- Cover Image Left -->
 
@@ -3955,7 +4119,15 @@
 
         </div>
 
+        <div id="historico-empty-filter" class="historico-empty-filter" style="display: none;">
+          Nenhum conteúdo encontrado nessa categoria ainda.
+        </div>
+
       </div>
+
+      <button type="button" id="btn-voltar-topo-historico" class="historico-back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
+        <span class="material-symbols-rounded">arrow_upward</span>
+      </button>
 
       {{ end }}
 
@@ -4049,6 +4221,44 @@
 
       }
 
+      if (typeof updateBackToTopVisibility === "function") {
+        updateBackToTopVisibility();
+      }
+
+    }
+
+    let activeHistoricoFilter = "all";
+
+    function applyHistoricoFilter(filter) {
+      activeHistoricoFilter = filter || "all";
+      const cards = document.querySelectorAll("#historico-list .historico-card");
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardFilter = card.getAttribute("data-hist-filter") || "live";
+        const show =
+          activeHistoricoFilter === "all" ||
+          cardFilter === activeHistoricoFilter ||
+          (cardFilter === "membros-todos" && (activeHistoricoFilter === "membros-tier1" || activeHistoricoFilter === "membros-tier2"));
+        card.style.display = show ? "" : "none";
+        if (show) visibleCount++;
+      });
+
+      const emptyMsg = document.getElementById("historico-empty-filter");
+      if (emptyMsg) {
+        emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      document.querySelectorAll("#historico-filters .hist-filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-filter") === activeHistoricoFilter);
+      });
+    }
+
+    function updateBackToTopVisibility() {
+      const btn = document.getElementById("btn-voltar-topo-historico");
+      if (!btn) return;
+      const shouldShow = activeTab === "historico" && window.scrollY > 300;
+      btn.classList.toggle("visible", shouldShow);
     }
 
 
@@ -4288,6 +4498,29 @@
 
                 const ehVideoMembrosHist = Boolean(item.exclusivoMembros) || (item.aviso && (item.aviso.includes("Tier II") || item.aviso.toLowerCase().includes("membros"))) || (item.descricao && item.descricao.includes("Tier II"));
 
+                let histFilterType = "live";
+                if (item.tipo === "video") {
+                  if (ehVideoMembrosHist) {
+                    const txtMembro = `${item.membroNivel || ""} ${item.aviso || ""} ${item.descricao || ""}`.toLowerCase();
+                    if (item.membroNivel === "tier1") {
+                      histFilterType = "membros-tier1";
+                    } else if (item.membroNivel === "tier2") {
+                      histFilterType = "membros-tier2";
+                    } else if (item.membroNivel === "todos" || txtMembro.includes("tier i e ii") || txtMembro.includes("todos os membros")) {
+                      histFilterType = "membros-todos";
+                    } else if (txtMembro.includes("tier ii")) {
+                      histFilterType = "membros-tier2";
+                    } else if (txtMembro.includes("tier i")) {
+                      histFilterType = "membros-tier1";
+                    } else {
+                      histFilterType = "membros-todos";
+                    }
+                  } else {
+                    histFilterType = "video-publico";
+                  }
+                }
+                histCard.setAttribute("data-hist-filter", histFilterType);
+
                 histCard.innerHTML = `
 
                   <div class="historico-thumb ${ehVideoMembrosHist ? 'thumb-membros-border' : ''}">
@@ -4411,6 +4644,8 @@
             }
 
           });
+
+          applyHistoricoFilter(activeHistoricoFilter);
 
         }
 
@@ -4540,6 +4775,23 @@
       }
 
       setupTooltipPositioning();
+
+      // Filtros do Histórico
+      document.querySelectorAll("#historico-filters .hist-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          applyHistoricoFilter(btn.getAttribute("data-filter"));
+        });
+      });
+
+      // Botão discreto de Voltar ao Topo no Histórico
+      const backToTopBtn = document.getElementById("btn-voltar-topo-historico");
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+      window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+      updateBackToTopVisibility();
 
     });
 
