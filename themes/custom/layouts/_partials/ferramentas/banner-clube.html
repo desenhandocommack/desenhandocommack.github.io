@@ -1,0 +1,25 @@
+<aside class="ferr-promo ferr-promo-clube" aria-label="Apoie o Desenhando com Mack">
+  <div class="ferr-promo-icon" aria-hidden="true">
+    <span class="material-symbols-rounded">stars</span>
+  </div>
+  <div class="ferr-promo-body">
+    <span class="ferr-promo-tag ferr-promo-tag-pink">
+      <span class="material-symbols-rounded" aria-hidden="true">favorite</span>
+      Gostou da ferramenta?
+    </span>
+    <h3>Apoie o projeto no Clube do Aprendiz</h3>
+    <p>As ferramentas são gratuitas e feitas para ajudar no seu dia a dia. Vire membro para desbloquear conteúdos exclusivos, aulas extras e ajudar a manter o site no ar.</p>
+  </div>
+  <div class="ferr-promo-actions">
+    <a href="/clube/" class="ferr-promo-btn ferr-promo-btn-pink">
+      <span class="material-symbols-rounded" aria-hidden="true">stars</span>
+      Conhecer o Clube
+    </a>
+    {{- with site.Params.donationLink -}}
+    <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ferr-promo-link">
+      Ou apoie via LivePix
+      <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+    </a>
+    {{- end -}}
+  </div>
+</aside>

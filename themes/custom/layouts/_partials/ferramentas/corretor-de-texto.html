@@ -1,0 +1,108 @@
+<div id="corretor-texto" class="ct-app">
+  <div class="ct-grid">
+
+    <!-- ENTRADA -->
+    <section class="ct-card ct-input" aria-labelledby="ct-input-title">
+      <div class="ct-card-head">
+        <h2 id="ct-input-title"><span class="material-symbols-rounded" aria-hidden="true">edit_note</span> Seu texto</h2>
+        <div class="ct-actions">
+          <button type="button" class="ct-btn ct-btn-ghost" id="ct-paste" title="Colar da área de transferência">
+            <span class="material-symbols-rounded" aria-hidden="true">content_paste</span> Colar
+          </button>
+          <button type="button" class="ct-btn ct-btn-ghost" id="ct-example" title="Preencher com um texto de exemplo">
+            <span class="material-symbols-rounded" aria-hidden="true">science</span> Exemplo
+          </button>
+          <button type="button" class="ct-btn ct-btn-ghost" id="ct-clear" title="Limpar o texto">
+            <span class="material-symbols-rounded" aria-hidden="true">delete</span> Limpar
+          </button>
+        </div>
+      </div>
+      <label for="ct-input" class="sr-only">Cole aqui o roteiro ou a transcrição</label>
+      <textarea id="ct-input" class="ct-textarea" spellcheck="false" placeholder="Cole aqui o roteiro ou a transcrição do vídeo…"></textarea>
+      <p class="ct-meta" id="ct-input-stats">0 palavras · 0 caracteres</p>
+    </section>
+
+    <!-- OPÇÕES -->
+    <section class="ct-options" aria-label="Opções de correção">
+
+      <div class="ct-card">
+        <div class="ct-card-head">
+          <h2><span class="material-symbols-rounded" aria-hidden="true">find_replace</span> 1. Corrigir palavras</h2>
+        </div>
+        <p class="ct-help">Informe a palavra correta e as variações erradas que a legenda costuma gerar, separadas por vírgula.</p>
+
+        <div id="ct-rules" class="ct-rules"></div>
+
+        <div class="ct-card-foot">
+          <button type="button" class="ct-btn ct-btn-secondary" id="ct-add-rule">
+            <span class="material-symbols-rounded" aria-hidden="true">add</span> Adicionar palavra
+          </button>
+        </div>
+
+        <div class="ct-switches" role="group" aria-label="Como encontrar as palavras">
+          <label class="ct-check"><input type="checkbox" id="opt-wholeWord" checked /> <span>Só palavras inteiras <small>(não troca "crit" dentro de "critério")</small></span></label>
+          <label class="ct-check"><input type="checkbox" id="opt-ignoreCase" checked /> <span>Ignorar maiúsculas e minúsculas</span></label>
+          <label class="ct-check"><input type="checkbox" id="opt-ignoreAccents" /> <span>Ignorar acentos <small>("critá" = "crita")</small></span></label>
+        </div>
+      </div>
+
+      <div class="ct-card">
+        <div class="ct-card-head">
+          <h2><span class="material-symbols-rounded" aria-hidden="true">content_cut</span> 2. Remover trechos</h2>
+        </div>
+        <div class="ct-switches">
+          <label class="ct-check"><input type="checkbox" id="opt-removeMusic" checked /> <span>Remover [Música] e símbolos ♪ ♫</span></label>
+          <label class="ct-check"><input type="checkbox" id="opt-removeBrackets" /> <span>Remover qualquer marcação entre colchetes <small>([Aplausos], [Risos]…)</small></span></label>
+          <label class="ct-check"><input type="checkbox" id="opt-removeTimestamps" /> <span>Remover marcações de tempo no início das linhas <small>(0:12, 01:23:45)</small></span></label>
+        </div>
+        <label class="ct-label" for="ct-custom-remove">Outros termos para remover <small>(um por linha ou separados por vírgula)</small></label>
+        <textarea id="ct-custom-remove" class="ct-textarea ct-textarea-sm" spellcheck="false" placeholder="Ex.: hum, né, tipo assim"></textarea>
+        <p class="ct-help">Os espaços e linhas vazias deixados pela remoção são ajustados automaticamente.</p>
+      </div>
+
+      <div class="ct-card">
+        <div class="ct-card-head">
+          <h2><span class="material-symbols-rounded" aria-hidden="true">auto_fix_high</span> 3. Limpeza automática</h2>
+        </div>
+        <div class="ct-switches">
+          <label class="ct-check"><input type="checkbox" id="opt-fixSpaces" checked /> <span>Ajustar espaços <small>(duplicados, no fim da linha e antes da pontuação)</small></span></label>
+          <label class="ct-check"><input type="checkbox" id="opt-limitBlankLines" checked /> <span>Reduzir linhas em branco repetidas</span></label>
+          <label class="ct-check"><input type="checkbox" id="opt-joinLines" /> <span>Juntar linhas quebradas em parágrafos</span></label>
+          <label class="ct-check"><input type="checkbox" id="opt-capitalize" /> <span>Maiúscula no início das frases</span></label>
+        </div>
+        <div class="ct-card-foot">
+          <button type="button" class="ct-btn ct-btn-ghost" id="ct-reset">
+            <span class="material-symbols-rounded" aria-hidden="true">restart_alt</span> Restaurar configurações
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SAÍDA -->
+    <section class="ct-card ct-output" aria-labelledby="ct-output-title">
+      <div class="ct-card-head">
+        <h2 id="ct-output-title"><span class="material-symbols-rounded" aria-hidden="true">task_alt</span> Texto corrigido</h2>
+        <div class="ct-actions">
+          <button type="button" class="ct-btn ct-btn-primary" id="ct-copy">
+            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span> Copiar
+          </button>
+          <button type="button" class="ct-btn ct-btn-ghost" id="ct-download" title="Baixar como arquivo .txt">
+            <span class="material-symbols-rounded" aria-hidden="true">download</span> .txt
+          </button>
+        </div>
+      </div>
+      <label for="ct-output" class="sr-only">Texto corrigido</label>
+      <textarea id="ct-output" class="ct-textarea ct-textarea-output" readonly spellcheck="false" placeholder="O texto corrigido aparece aqui automaticamente."></textarea>
+      <p class="ct-meta" id="ct-output-stats">0 palavras · 0 caracteres</p>
+      <ul class="ct-summary" id="ct-summary" aria-live="polite"></ul>
+      <p class="ct-status" id="ct-status" role="status" aria-live="polite"></p>
+    </section>
+
+  </div>
+
+  <p class="ct-privacy">
+    <span class="material-symbols-rounded" aria-hidden="true">lock</span>
+    Seu texto não sai do navegador. Só as suas configurações ficam salvas neste dispositivo.
+  </p>
+</div>

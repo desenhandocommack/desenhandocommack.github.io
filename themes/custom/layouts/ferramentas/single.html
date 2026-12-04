@@ -1,0 +1,105 @@
+{{ define "styles" }}
+{{ with resources.Get "styles/portfolio.css" | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{ end }}
+{{ with resources.Get "styles/ferramentas.css" | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{ end }}
+{{ end }}
+
+{{ define "main" }}
+<div class="ferr-container">
+  <nav class="ferr-breadcrumb" aria-label="Você está em">
+    <a href="/">Início</a>
+    <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+    <a href="/ferramentas/">Ferramentas</a>
+    <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+    <span aria-current="page">{{ .Title }}</span>
+  </nav>
+
+  <section class="portfolio-hero ferr-hero">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </section>
+
+  {{ if .Params.locked }}
+    {{ partial "ferramentas/bloqueio.html" . }}
+  {{ else }}
+    {{ with .Params.tool }}
+      {{ partial (printf "ferramentas/%s.html" .) $ }}
+    {{ end }}
+  {{ end }}
+
+  {{ partial "ferramentas/anuncio.html" (dict "slot" site.Params.adsense.ferramentasSlotTop) }}
+  {{ partial "ferramentas/banner-curso.html" . }}
+
+  {{ with .Content }}
+  <article class="ferr-article">
+    {{ . }}
+  </article>
+  {{ end }}
+
+  {{ with .Params.faq }}
+  <section class="ferr-faq" aria-labelledby="ferr-faq-title">
+    <h2 id="ferr-faq-title">Perguntas frequentes</h2>
+    {{ range . }}
+    <details class="ferr-faq-item">
+      <summary>{{ .q }}</summary>
+      <p>{{ .a }}</p>
+    </details>
+    {{ end }}
+  </section>
+  {{ end }}
+
+  {{ partial "ferramentas/anuncio.html" (dict "slot" site.Params.adsense.ferramentasSlotBottom) }}
+  {{ partial "ferramentas/banner-clube.html" . }}
+
+  <p class="ferr-back"><a href="/ferramentas/"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Ver todas as ferramentas</a></p>
+</div>
+
+{{ if .Params.locked }}
+  {{ with resources.Get "js/ferramenta-cadeado.js" | resources.Fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
+{{ else }}
+  {{ with .Params.script }}
+    {{ with resources.Get . | resources.Fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* Dados estruturados (SEO) */}}
+{{ $app := dict
+  "@context" "https://schema.org"
+  "@type" "WebApplication"
+  "name" .Title
+  "description" .Description
+  "url" .Permalink
+  "applicationCategory" "UtilitiesApplication"
+  "operatingSystem" "Any"
+  "browserRequirements" "Requires JavaScript"
+  "inLanguage" "pt-BR"
+  "isAccessibleForFree" true
+  "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "BRL")
+  "author" (dict "@type" "Person" "name" "Mack" "url" "https://www.youtube.com/c/DesenhandocomMack")
+}}
+<script type="application/ld+json">{{ $app | jsonify | safeJS }}</script>
+
+{{ $crumbs := slice
+  (dict "@type" "ListItem" "position" 1 "name" "Início" "item" site.Home.Permalink)
+  (dict "@type" "ListItem" "position" 2 "name" "Ferramentas" "item" (absURL "ferramentas/"))
+  (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)
+}}
+{{ $breadcrumb := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs }}
+<script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
+
+{{ with .Params.faq }}
+  {{ $questions := slice }}
+  {{ range . }}
+    {{ $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
+  {{ end }}
+  {{ $faqLd := dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $questions }}
+<script type="application/ld+json">{{ $faqLd | jsonify | safeJS }}</script>
+{{ end }}
+{{ end }}

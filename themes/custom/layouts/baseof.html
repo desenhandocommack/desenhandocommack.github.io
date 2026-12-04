@@ -8,6 +8,8 @@
 
     <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}Dicas de arte digital e cartoon, tutoriais passo a passo de Krita, processos de criação e inspiração diária para quem precisa de companhia.{{ end }}" />
 
+    <link rel="canonical" href="{{ .Permalink }}" />
+
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
     <meta property="og:url" content="{{ .Permalink }}" />

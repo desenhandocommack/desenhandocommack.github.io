@@ -2,9 +2,18 @@ baseURL = 'https://desenhandocommack.github.io/'
 languageCode = 'pt-br'
 title = 'Desenhando com Mack'
 theme = 'custom'
+enableRobotsTXT = true
 
 [params]
   donationLink = 'https://livepix.gg/desenhandocommack'
+
+[params.adsense]
+  client = 'ca-pub-9490703409315867'
+  # Os Anúncios Automáticos (Auto Ads) do AdSense já rodam no site todo em produção.
+  # Quando criar blocos de Display responsivos no painel do AdSense, cole os números abaixo
+  # para ativar espaços fixos automaticamente em todas as páginas de Ferramentas:
+  ferramentasSlotTop = ''
+  ferramentasSlotBottom = ''
 
 [frontmatter]
   date = [':filename', ':default']

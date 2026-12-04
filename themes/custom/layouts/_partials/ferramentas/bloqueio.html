@@ -1,0 +1,84 @@
+{{- $bundleUrl := "" -}}
+{{- with .Params.encrypted_bundle -}}
+  {{- with resources.Get . | resources.Fingerprint -}}
+    {{- $bundleUrl = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+
+<section
+  id="ferr-lock-root"
+  class="ferr-lock-wrap"
+  data-tool-id="{{ .File.ContentBaseName | default .Slug }}"
+  data-bundle-url="{{ $bundleUrl }}"
+  aria-label="Acesso protegido por senha"
+>
+  <div id="ferr-lock-gate" class="ferr-lock-card">
+    <div class="ferr-lock-badge" aria-hidden="true">
+      <span class="material-symbols-rounded">lock</span>
+    </div>
+
+    <span class="ferr-lock-pill">Exclusivo para membros</span>
+    <h2>Digite a senha para liberar esta ferramenta</h2>
+    <p class="ferr-lock-desc">
+      Esta ferramenta é liberada com a senha enviada aos membros do <strong>Clube do Aprendiz</strong>.
+    </p>
+
+    <form id="ferr-lock-form" class="ferr-lock-form" autocomplete="off" novalidate>
+      <label for="ferr-lock-input" class="sr-only">Senha de acesso</label>
+      <div class="ferr-lock-input-row">
+        <span class="material-symbols-rounded ferr-lock-input-icon" aria-hidden="true">key</span>
+        <input
+          type="password"
+          id="ferr-lock-input"
+          class="ferr-lock-input"
+          placeholder="Digite a senha de membro..."
+          autocomplete="current-password"
+          required
+        />
+        <button
+          type="button"
+          id="ferr-lock-eye"
+          class="ferr-lock-eye"
+          aria-label="Mostrar ou ocultar senha"
+          title="Mostrar senha"
+        >
+          <span class="material-symbols-rounded" aria-hidden="true">visibility</span>
+        </button>
+      </div>
+
+      <label class="ferr-lock-remember">
+        <input type="checkbox" id="ferr-lock-remember" checked />
+        <span>Manter desbloqueado neste navegador</span>
+      </label>
+
+      <button type="submit" id="ferr-lock-submit" class="ferr-lock-btn">
+        <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+        <span class="ferr-lock-btn-text">Desbloquear ferramenta</span>
+      </button>
+
+      <p id="ferr-lock-error" class="ferr-lock-error" role="alert" aria-live="polite"></p>
+    </form>
+
+    <div class="ferr-lock-footer">
+      <span>Ainda não tem a senha?</span>
+      <a href="/clube/">
+        <span class="material-symbols-rounded" aria-hidden="true">stars</span>
+        Conheça o Clube do Aprendiz
+      </a>
+    </div>
+  </div>
+
+  <div id="ferr-lock-unlocked" class="ferr-lock-unlocked" hidden>
+    <div class="ferr-lock-topbar">
+      <span class="ferr-lock-unlocked-badge">
+        <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+        Acesso de membro liberado
+      </span>
+      <button type="button" id="ferr-lock-relock" class="ferr-lock-relock">
+        <span class="material-symbols-rounded" aria-hidden="true">lock</span>
+        Bloquear novamente
+      </button>
+    </div>
+    <div id="ferr-lock-mount"></div>
+  </div>
+</section>

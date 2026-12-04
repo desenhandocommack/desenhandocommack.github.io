@@ -1,0 +1,89 @@
+{{ define "styles" }}
+{{ with resources.Get "styles/portfolio.css" | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{ end }}
+{{ with resources.Get "styles/ferramentas.css" | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{ end }}
+{{ end }}
+
+{{ define "main" }}
+{{ $tools := .Pages.ByWeight }}
+
+<div class="ferr-container">
+  <section class="portfolio-hero ferr-hero">
+    <h1>{{ .Title }}</h1>
+    <p>Ferramentas gratuitas do dia a dia para quem desenha e cria conteúdo. Tudo roda direto no navegador, sem cadastro e sem instalar nada.</p>
+  </section>
+
+  <div class="ferr-grid">
+    {{ range $tools }}
+    {{ $soon := eq .Params.status "em-breve" }}
+    {{ $locked := .Params.locked }}
+    <a href="{{ .RelPermalink }}" class="ferr-card{{ if $soon }} is-soon{{ end }}{{ if $locked }} is-locked{{ end }}">
+      <div class="ferr-card-banner">
+        <span class="material-symbols-rounded ferr-card-icon" aria-hidden="true">{{ .Params.icon | default "build" }}</span>
+        {{ if $locked }}
+        <span class="ferr-status locked">
+          <span class="material-symbols-rounded" aria-hidden="true">lock</span>
+          Membros
+        </span>
+        {{ else }}
+        <span class="ferr-status {{ if $soon }}soon{{ else }}ok{{ end }}">{{ if $soon }}Em breve{{ else }}Disponível{{ end }}</span>
+        {{ end }}
+      </div>
+
+      <div class="ferr-card-content">
+        <h2>{{ .Title }}</h2>
+        <p class="ferr-card-desc">{{ .Params.card_summary | default .Description }}</p>
+
+        {{ with .Params.chips }}
+        <ul class="ferr-chips" aria-label="Categorias">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{ end }}
+      </div>
+
+      <div class="ferr-card-footer">
+        <span class="ferr-card-cta">
+          {{ if $locked }}
+          <span class="material-symbols-rounded" aria-hidden="true">lock</span>
+          Acessar com senha
+          {{ else }}
+          Usar ferramenta
+          <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+          {{ end }}
+        </span>
+      </div>
+    </a>
+    {{ end }}
+
+    <div class="ferr-card ferr-card-placeholder" aria-label="Mais ferramentas em breve">
+      <div class="ferr-card-banner">
+        <span class="material-symbols-rounded ferr-card-icon" aria-hidden="true">add_circle</span>
+      </div>
+      <div class="ferr-card-content">
+        <h2>Mais ferramentas a caminho</h2>
+        <p class="ferr-card-desc">Esta página está crescendo. Novas ferramentas úteis para desenhistas e criadores de conteúdo serão adicionadas aqui.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{/* Dados estruturados (SEO): lista de ferramentas */}}
+{{ $items := slice }}
+{{ range $i, $p := $tools }}
+  {{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $p.Permalink "name" $p.Title) }}
+{{ end }}
+{{ $collection := dict
+  "@context" "https://schema.org"
+  "@type" "CollectionPage"
+  "name" .Title
+  "description" .Description
+  "url" .Permalink
+  "inLanguage" "pt-BR"
+  "isPartOf" (dict "@type" "WebSite" "name" "Desenhando com Mack" "url" site.Home.Permalink)
+  "mainEntity" (dict "@type" "ItemList" "itemListElement" $items)
+}}
+<script type="application/ld+json">{{ $collection | jsonify | safeJS }}</script>
+{{ end }}

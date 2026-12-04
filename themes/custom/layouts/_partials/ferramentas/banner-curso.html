@@ -1,0 +1,28 @@
+{{- $curso := site.GetPage "/cursos/curso-1" -}}
+{{- if $curso -}}
+  {{- $img := $curso.Resources.GetMatch $curso.Params.image -}}
+<aside class="ferr-promo ferr-promo-curso" aria-label="Curso recomendado">
+  {{- with $img -}}
+  <a href="{{ $curso.RelPermalink }}" class="ferr-promo-thumb" tabindex="-1" aria-hidden="true">
+    <img src="{{ .RelPermalink }}" alt="{{ $curso.Title }}" loading="lazy" />
+  </a>
+  {{- end -}}
+  <div class="ferr-promo-body">
+    <span class="ferr-promo-tag">
+      <span class="material-symbols-rounded" aria-hidden="true">school</span>
+      Curso da Mack
+    </span>
+    <h3>{{ $curso.Title }}</h3>
+    <p>Aprenda as ferramentas essenciais do Krita do zero, com legendas em português, atalhos prontos e módulo extra de animação.</p>
+  </div>
+  <div class="ferr-promo-actions">
+    {{- with $curso.Params.price -}}
+    <span class="ferr-promo-price">{{ . }}</span>
+    {{- end -}}
+    <a href="{{ $curso.RelPermalink }}" class="ferr-promo-btn">
+      Conhecer o curso
+      <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+</aside>
+{{- end -}}
