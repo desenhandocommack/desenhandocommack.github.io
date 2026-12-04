@@ -84,13 +84,30 @@ body {
   font-weight: 600;
   /* ligeiramente mais espesso */
   font-size: 0.95rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.9rem;
   border-radius: 9999px;
   /* pastilha */
   display: flex;
   height: 100%;
   align-items: center;
+  white-space: nowrap;
   transition: all 0.25s ease;
+}
+
+@media (max-width: 1180px) and (min-width: 769px) {
+  .main-nav {
+    padding: 0.75rem 1rem;
+  }
+  .main-nav .menu {
+    gap: 0.65rem;
+  }
+  .main-nav .nav-right {
+    gap: 1rem;
+  }
+  .main-nav .menu a {
+    font-size: 0.88rem;
+    padding: 0.45rem 0.72rem;
+  }
 }
 
 .main-nav .menu a:hover {

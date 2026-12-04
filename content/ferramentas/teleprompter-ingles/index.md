@@ -3,16 +3,17 @@ title: "Teleprompter Fonético para Gravar em Inglês"
 description: "Cole seu roteiro adaptado com pronúncia fonética e frase original em inglês para ler no ritmo certo com rolagem automática, destaque por bloco e controle livre."
 card_summary: "Teleprompter moderno para ler roteiros adaptados em inglês com destaque nos blocos fonéticos, play/pause e rolagem livre."
 icon: "mic"
-weight: 2
+weight: 3
 locked: true
+coming_soon: true
 encrypted_bundle: "data/teleprompter-ingles.enc.json"
 chips:
-  - "Exclusivo Membros"
+  - "Bloqueada"
   - "Teleprompter"
   - "Voz & Roteiro"
 faq:
   - q: "Como funciona o acesso com senha?"
-    a: "Esta ferramenta é exclusiva para membros do Clube do Aprendiz. Basta digitar a senha enviada aos membros no cadeado acima para liberar o uso imediatamente no seu navegador."
+    a: "Esta ferramenta está bloqueada por senha e será liberada em breve. Assim que receber a senha, basta digitá-la no cadeado acima para liberar o uso imediatamente no seu navegador."
   - q: "Qual formato de roteiro posso colar?"
     a: "Cole blocos com a pronúncia entre colchetes — como [rrai gáis / aim mék] // — seguidos da frase original em inglês entre aspas e da tradução em português entre parênteses. A ferramenta destaca pausas rápidas (/), pausas longas (//) e organiza cada bloco automaticamente."
   - q: "Posso voltar o texto enquanto a rolagem automática está ligada?"

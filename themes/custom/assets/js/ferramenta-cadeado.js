@@ -177,7 +177,7 @@
         if (silent) {
           clearSavedPass();
         } else if (err && err.message === 'INVALID_PASSWORD') {
-          showError('Senha incorreta. Confira a senha enviada para os membros.');
+          showError('Senha incorreta. Tente novamente.');
           input.select();
           input.focus();
         } else {

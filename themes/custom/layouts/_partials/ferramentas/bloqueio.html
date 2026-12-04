@@ -17,10 +17,14 @@
       <span class="material-symbols-rounded">lock</span>
     </div>
 
-    <span class="ferr-lock-pill">Exclusivo para membros</span>
+    <span class="ferr-lock-pill">EXCLUSIVO PARA MEMBROS</span>
     <h2>Digite a senha para liberar esta ferramenta</h2>
     <p class="ferr-lock-desc">
       Esta ferramenta é liberada com a senha enviada aos membros do <strong>Clube do Aprendiz</strong>.
+      <span class="ferr-info-tip" tabindex="0" aria-label="Uma nova senha será enviada todos os meses para desbloquear as ferramentas.">
+        <span class="material-symbols-rounded" aria-hidden="true">info</span>
+        <span class="ferr-info-bubble" role="tooltip">Uma nova senha será enviada todos os meses para desbloquear as ferramentas.</span>
+      </span>
     </p>
 
     <form id="ferr-lock-form" class="ferr-lock-form" autocomplete="off" novalidate>
@@ -31,7 +35,7 @@
           type="password"
           id="ferr-lock-input"
           class="ferr-lock-input"
-          placeholder="Digite a senha de membro..."
+          placeholder="Digite a senha de acesso..."
           autocomplete="current-password"
           required
         />
@@ -58,21 +62,13 @@
 
       <p id="ferr-lock-error" class="ferr-lock-error" role="alert" aria-live="polite"></p>
     </form>
-
-    <div class="ferr-lock-footer">
-      <span>Ainda não tem a senha?</span>
-      <a href="/clube/">
-        <span class="material-symbols-rounded" aria-hidden="true">stars</span>
-        Conheça o Clube do Aprendiz
-      </a>
-    </div>
   </div>
 
   <div id="ferr-lock-unlocked" class="ferr-lock-unlocked" hidden>
     <div class="ferr-lock-topbar">
       <span class="ferr-lock-unlocked-badge">
         <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
-        Acesso de membro liberado
+        Ferramenta desbloqueada
       </span>
       <button type="button" id="ferr-lock-relock" class="ferr-lock-relock">
         <span class="material-symbols-rounded" aria-hidden="true">lock</span>

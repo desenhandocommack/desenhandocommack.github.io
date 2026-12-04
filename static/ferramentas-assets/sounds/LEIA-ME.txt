@@ -1,0 +1,8 @@
+Pasta de recursos das ferramentas do site (sons, ícones e extras).
+
+Para personalizar o som ao soltar uma imagem na Tier List:
+1. Coloque seu arquivo de áudio nesta pasta com o nome exato:
+   tier-drop.mp3
+
+O site passa a tocar o seu arquivo automaticamente (com botão de ligar/desligar som na barra da Tier List).
+Enquanto o arquivo não existir, a ferramenta usa um "pop" suave gerado pelo próprio navegador.
