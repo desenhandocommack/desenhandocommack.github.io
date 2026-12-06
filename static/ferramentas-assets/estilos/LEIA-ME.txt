@@ -5,7 +5,7 @@ Salve cada imagem nesta pasta usando o nome exato da lista abaixo em formato .pn
 (ex.: hora-de-aventura.png). Assim que o arquivo existir aqui, a ferramenta carrega
 sua imagem automaticamente no lugar da prévia provisória!
 
-Nomes dos arquivos (55 desenhos + Meu Estilo):
+Nomes dos arquivos (54 desenhos + Meu Estilo):
 - meu-estilo.png (usado quando a opção "1º quadro: Meu Estilo" está ativa)
 
 [Desenhos Animados]
@@ -27,7 +27,6 @@ Nomes dos arquivos (55 desenhos + Meu Estilo):
 - jovens-titas.png
 - scooby-doo.png
 - tom-e-jerry.png
-- pica-pau.png
 - looney-tunes.png
 - irmao-do-jorel.png
 - avatar.png

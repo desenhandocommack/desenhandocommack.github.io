@@ -39,7 +39,6 @@
     { slug: 'jovens-titas', name: 'Os Jovens Titãs', cat: 'cartoon', bg: 'linear-gradient(135deg, #ef4444, #3b82f6)', icon: 'shield', tag: 'Desenho' },
     { slug: 'scooby-doo', name: 'Scooby-Doo', cat: 'cartoon', bg: 'linear-gradient(135deg, #14b8a6, #f97316)', icon: 'search', tag: 'Desenho' },
     { slug: 'tom-e-jerry', name: 'Tom e Jerry', cat: 'cartoon', bg: 'linear-gradient(135deg, #64748b, #d97706)', icon: 'cruelty_free', tag: 'Desenho' },
-    { slug: 'pica-pau', name: 'Pica-Pau', cat: 'cartoon', bg: 'linear-gradient(135deg, #dc2626, #2563eb)', icon: 'flutter_dash', tag: 'Desenho' },
     { slug: 'looney-tunes', name: 'Looney Tunes', cat: 'cartoon', bg: 'linear-gradient(135deg, #e11d48, #facc15)', icon: 'theater_comedy', tag: 'Desenho' },
     { slug: 'irmao-do-jorel', name: 'Irmão do Jorel', cat: 'cartoon', bg: 'linear-gradient(135deg, #f59e0b, #ec4899)', icon: 'face', tag: 'Desenho BR' },
     { slug: 'avatar', name: 'Avatar: A Lenda de Aang', cat: 'cartoon', bg: 'linear-gradient(135deg, #0284c7, #f97316)', icon: 'air', tag: 'Desenho' },

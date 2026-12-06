@@ -8,7 +8,16 @@
 {{ end }}
 
 {{ define "main" }}
-{{ $tools := .Pages.ByWeight }}
+{{ $available := slice }}
+{{ $lockedList := slice }}
+{{ range .Pages.ByWeight }}
+  {{ if .Params.locked }}
+    {{ $lockedList = $lockedList | append . }}
+  {{ else }}
+    {{ $available = $available | append . }}
+  {{ end }}
+{{ end }}
+{{ $tools := $available | append $lockedList }}
 
 <div class="ferr-container">
   <section class="portfolio-hero ferr-hero">
