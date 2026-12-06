@@ -4,12 +4,12 @@ description: "Cole prints (Ctrl+V) ou arraste várias imagens do PC, escolha a p
 card_summary: "Corte várias imagens automaticamente na proporção desejada, ajuste o enquadramento com arraste e zoom, renomeie e baixe todas em PNG ou JPG."
 icon: "crop"
 weight: 6
-tool: "cortador-de-imagens"
-script: "js/cortador-de-imagens.js"
+locked: true
+encrypted_bundle: "data/cortador-de-imagens.enc.json"
 chips:
+  - "Bloqueada"
   - "Corte em Lote"
   - "PNG / JPG"
-  - "Grátis"
 faq:
   - q: "Posso colar prints direto da área de transferência?"
     a: "Sim! Basta tirar um print (Win+Shift+S ou PrintScreen) ou copiar uma imagem e apertar Ctrl+V na página — ela já entra na fila pronta para ajustar o corte e dar o nome."
