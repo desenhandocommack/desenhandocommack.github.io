@@ -1,0 +1,102 @@
+<div id="es-app" class="es-app" data-layout="horizontal" data-tpl-theme="light">
+  <!-- Barra de controles -->
+  <div class="es-toolbar">
+    <div class="es-toolbar-left">
+      <button type="button" id="es-roll-all" class="es-btn es-btn-primary">
+        <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+        Sortear estilos
+      </button>
+
+      <div class="es-seg" role="group" aria-label="Formato do template">
+        <button type="button" class="es-seg-btn is-active" data-layout="horizontal" title="Grade 5×2 horizontal (ideal para Krita / YouTube)">
+          <span class="material-symbols-rounded" aria-hidden="true">crop_16_9</span>
+          Horizontal (5×2)
+        </button>
+        <button type="button" class="es-seg-btn" data-layout="vertical" title="Grade 2×5 vertical (ideal para Shorts / Reels / TikTok)">
+          <span class="material-symbols-rounded" aria-hidden="true">crop_portrait</span>
+          Vertical (2×5)
+        </button>
+      </div>
+
+      <label class="es-check-pill" title="Fixa o primeiro quadro como Meu Estilo e sorteia os outros 9">
+        <input type="checkbox" id="es-my-style" />
+        <span>1º quadro: Meu Estilo</span>
+      </label>
+    </div>
+
+    <div class="es-toolbar-right">
+      <div class="es-export-opts-wrap">
+        <button type="button" id="es-opts-toggle" class="es-btn es-btn-ghost" aria-expanded="false" aria-controls="es-opts-menu" title="Escolher o que aparece no PNG exportado">
+          <span class="material-symbols-rounded" aria-hidden="true">tune</span>
+          <span>Opções PNG</span>
+          <span class="material-symbols-rounded es-caret" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div id="es-opts-menu" class="es-opts-menu" hidden>
+          <p class="es-opts-title">O que incluir no PNG:</p>
+          <label class="es-opt-row">
+            <input type="checkbox" id="es-opt-numbers" checked />
+            <span>Números nos quadros (01–10)</span>
+          </label>
+          <label class="es-opt-row">
+            <input type="checkbox" id="es-opt-url" checked />
+            <span>Link do site no rodapé</span>
+          </label>
+          <label class="es-opt-row">
+            <input type="checkbox" id="es-opt-title" checked />
+            <span>Título no topo</span>
+          </label>
+          <p class="es-opts-note">O logo do canal é mantido fixo no template.</p>
+        </div>
+      </div>
+
+      <button type="button" id="es-theme-toggle" class="es-btn es-btn-ghost" title="Alternar cor de fundo do template (Claro ou Escuro)">
+        <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+        <span class="es-theme-label">Template Escuro</span>
+      </button>
+
+      <button type="button" id="es-download" class="es-btn es-btn-export">
+        <span class="material-symbols-rounded" aria-hidden="true">download</span>
+        Baixar Template PNG
+      </button>
+    </div>
+  </div>
+
+  <!-- Filtros de categoria do sorteio -->
+  <div class="es-cat-bar" role="group" aria-label="Categorias incluídas no sorteio">
+    <span class="es-cat-label">Categorias no sorteio:</span>
+    <button type="button" class="es-cat-pill is-active" data-cat="all">Todos (55)</button>
+    <button type="button" class="es-cat-pill" data-cat="cartoon">Desenhos</button>
+    <button type="button" class="es-cat-pill" data-cat="anime">Animes & Mangá</button>
+    <button type="button" class="es-cat-pill" data-cat="classic">Clássicos & HQ</button>
+  </div>
+
+  <!-- Prévia do Template Gradeado -->
+  <div class="es-board-outer">
+    <section id="es-board" class="es-board" aria-label="Prévia do template 10 Estilos Diferentes">
+      <header class="es-board-head">
+        <img src="/images/logo.png" alt="Desenhando com Mack" class="es-board-logo" />
+        <div class="es-title-wrap">
+          <label for="es-title" class="sr-only">Título do desafio</label>
+          <input
+            type="text"
+            id="es-title"
+            class="es-title-input"
+            value="Desafio: 10 Estilos Diferentes"
+            maxlength="56"
+            placeholder="Título do seu desafio..."
+          />
+        </div>
+        <span class="es-board-tag">10 Art Styles Challenge</span>
+      </header>
+
+      <div id="es-grid" class="es-grid"></div>
+    </section>
+  </div>
+
+  <p id="es-status" class="es-status" role="status" aria-live="polite"></p>
+  <p class="es-hint">
+    <span class="material-symbols-rounded" aria-hidden="true">tips_and_updates</span>
+    Dica: clique no cadeado para travar um estilo favorito, nas setinhas para sortear só aquele quadro ou clique no nome para editar. O PNG baixado vem com os quadros limpos prontos para você desenhar por cima!
+  </p>
+</div>

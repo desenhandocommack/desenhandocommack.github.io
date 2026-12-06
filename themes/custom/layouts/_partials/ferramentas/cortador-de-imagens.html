@@ -1,0 +1,61 @@
+<div id="ci-app" class="ci-app">
+  <!-- Barra de controles global -->
+  <div class="ci-toolbar">
+    <div class="ci-toolbar-left">
+      <label class="ci-btn ci-btn-primary" for="ci-file-input">
+        <span class="material-symbols-rounded" aria-hidden="true">add_photo_alternate</span>
+        Adicionar imagens
+      </label>
+      <input type="file" id="ci-file-input" accept="image/*" multiple hidden />
+
+      <div class="ci-seg" role="group" aria-label="Proporção do corte">
+        <button type="button" class="ci-seg-btn is-active" data-ratio="1:1" title="Quadrado (1:1)">1:1</button>
+        <button type="button" class="ci-seg-btn" data-ratio="4:3" title="Paisagem (4:3)">4:3</button>
+        <button type="button" class="ci-seg-btn" data-ratio="16:9" title="Widescreen (16:9)">16:9</button>
+        <button type="button" class="ci-seg-btn" data-ratio="3:4" title="Retrato (3:4)">3:4</button>
+        <button type="button" class="ci-seg-btn" data-ratio="9:16" title="Vertical (9:16)">9:16</button>
+      </div>
+    </div>
+
+    <div class="ci-toolbar-right">
+      <label class="ci-select-wrap" title="Resolução de saída (lado maior)">
+        <span>Tamanho</span>
+        <select id="ci-size" class="ci-select" aria-label="Resolução de saída">
+          <option value="512">512 px</option>
+          <option value="800" selected>800 px</option>
+          <option value="1080">1080 px</option>
+          <option value="1600">1600 px</option>
+        </select>
+      </label>
+
+      <div class="ci-seg" role="group" aria-label="Formato de exportação">
+        <button type="button" class="ci-fmt-btn is-active" data-fmt="png">PNG</button>
+        <button type="button" class="ci-fmt-btn" data-fmt="jpg">JPG</button>
+      </div>
+
+      <button type="button" id="ci-clear-all" class="ci-btn ci-btn-ghost" title="Limpar todas as imagens" disabled>
+        <span class="material-symbols-rounded" aria-hidden="true">delete_sweep</span>
+        Limpar
+      </button>
+
+      <button type="button" id="ci-export-all" class="ci-btn ci-btn-export" disabled>
+        <span class="material-symbols-rounded" aria-hidden="true">folder_zip</span>
+        <span id="ci-export-label">Exportar todas (0)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Área de soltar / colar prints -->
+  <div id="ci-dropzone" class="ci-dropzone">
+    <span class="material-symbols-rounded ci-drop-icon" aria-hidden="true">crop</span>
+    <div class="ci-drop-text">
+      <strong>Arraste imagens aqui, clique em "Adicionar imagens" ou cole prints com <kbd>Ctrl+V</kbd></strong>
+      <span>Cada imagem pode ser arrastada para ajustar o corte, ampliada com zoom e renomeada antes de exportar.</span>
+    </div>
+  </div>
+
+  <!-- Grade de imagens para ajustar corte e nome -->
+  <div id="ci-grid" class="ci-grid"></div>
+
+  <p id="ci-status" class="ci-status" role="status" aria-live="polite"></p>
+</div>

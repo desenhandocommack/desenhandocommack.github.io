@@ -1,0 +1,70 @@
+Pasta de imagens de referência para o Desafio "10 Estilos Diferentes".
+
+Como adicionar suas próprias imagens:
+Salve cada imagem nesta pasta usando o nome exato da lista abaixo em formato .png
+(ex.: hora-de-aventura.png). Assim que o arquivo existir aqui, a ferramenta carrega
+sua imagem automaticamente no lugar da prévia provisória!
+
+Nomes dos arquivos (55 desenhos + Meu Estilo):
+- meu-estilo.png (usado quando a opção "1º quadro: Meu Estilo" está ativa)
+
+[Desenhos Animados]
+- hora-de-aventura.png
+- simpsons.png
+- gravity-falls.png
+- steven-universo.png
+- meninas-superpoderosas.png
+- rick-and-morty.png
+- bob-esponja.png
+- padrinhos-magicos.png
+- south-park.png
+- phineas-e-ferb.png
+- gumball.png
+- apenas-um-show.png
+- coragem-o-cao-covarde.png
+- laboratorio-de-dexter.png
+- ben-10.png
+- jovens-titas.png
+- scooby-doo.png
+- tom-e-jerry.png
+- pica-pau.png
+- looney-tunes.png
+- irmao-do-jorel.png
+- avatar.png
+- the-owl-house.png
+- bluey.png
+- animaniacs.png
+- amphibia.png
+- samurai-jack.png
+- pucca.png
+- invader-zim.png
+- star-vs-as-forcas-do-mal.png
+- my-little-pony.png
+
+[Animes & Mangá]
+- dragon-ball-z.png
+- dragon-ball-gt.png
+- studio-ghibli.png
+- naruto.png
+- one-piece.png
+- jojo.png
+- demon-slayer.png
+- pokemon.png
+- sailor-moon.png
+- death-note.png
+- my-hero-academia.png
+- spy-x-family.png
+- sakura-card-captors.png
+- shin-chan.png
+- yu-gi-oh.png
+
+[Clássicos & HQ]
+- cuphead.png
+- disney-classico.png
+- lilo-e-stitch.png
+- shrek.png
+- minecraft.png
+- turma-da-monica.png
+- snoopy-peanuts.png
+- sonic.png
+- garfield.png
