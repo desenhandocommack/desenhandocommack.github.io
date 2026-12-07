@@ -7,6 +7,20 @@
         Sortear estilos
       </button>
 
+      <div class="es-seg" role="group" aria-label="Formato do template para redes sociais">
+        <button type="button" class="es-seg-btn is-active" data-ratio="16:9" title="Widescreen 16:9 (1920×1080 — YouTube)">16:9</button>
+        <button type="button" class="es-seg-btn" data-ratio="1:1" title="Quadrado 1:1 (1600×1600 — Feed)">1:1</button>
+        <button type="button" class="es-seg-btn" data-ratio="4:5" title="Vertical 4:5 (1440×1800 — Instagram)">4:5</button>
+      </div>
+
+      <div class="es-seg es-count-seg" role="group" aria-label="Quantidade de estilos" title="Quantidade de estilos no template">
+        <button type="button" class="es-count-btn" data-count="4">4</button>
+        <button type="button" class="es-count-btn" data-count="6">6</button>
+        <button type="button" class="es-count-btn" data-count="9">9</button>
+        <button type="button" class="es-count-btn is-active" data-count="10">10</button>
+        <button type="button" class="es-count-btn" data-count="12">12</button>
+      </div>
+
       <label class="es-check-pill" title="Fixa o primeiro quadro como Meu Estilo e sorteia os outros 9">
         <input type="checkbox" id="es-my-style" />
         <span>1º quadro: Meu Estilo</span>
@@ -76,7 +90,7 @@
             placeholder="Título do seu desafio..."
           />
         </div>
-        <span class="es-board-tag">10 Art Styles Challenge</span>
+        <span id="es-board-tag" class="es-board-tag">10 Art Styles Challenge</span>
       </header>
 
       <div id="es-grid" class="es-grid"></div>

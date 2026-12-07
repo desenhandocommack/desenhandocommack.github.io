@@ -16,7 +16,7 @@ faq:
   - q: "Posso trocar apenas um estilo se não gostar do sorteio?"
     a: "Sim! Você pode clicar no ícone de atualizar em qualquer quadro individual para sortear outro estilo só ali, clicar no cadeado para travar os estilos que você amou antes de sortear de novo, ou clicar direto no nome para digitar um estilo seu."
   - q: "O template baixado em PNG vem pronto para desenhar no Krita ou Procreate?"
-    a: "Sim! O arquivo PNG sai em alta resolução (5×2) com os quadros limpos e os nomes dos estilos já posicionados embaixo de cada espaço."
+    a: "Sim! O arquivo PNG sai em alta resolução nos formatos prontos para redes sociais: 16:9 (1920×1080), 1:1 (1600×1600) e 4:5 (1440×1800), com os quadros limpos e os nomes dos estilos já posicionados embaixo de cada espaço."
   - q: "Posso deixar o primeiro quadro como 'Meu Estilo'?"
     a: "Sim! Ative a opção \"1º quadro: Meu Estilo\" para fixar o primeiro quadro com o seu próprio traço e sortear os outros 9 estilos."
 ---

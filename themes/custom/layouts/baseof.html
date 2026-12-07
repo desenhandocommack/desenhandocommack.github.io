@@ -80,6 +80,77 @@
           e.preventDefault();
         }
       });
+
+      // Posicionamento global de tooltips para nunca cortar nas bordas da tela (igual ao Cronograma)
+      (function () {
+        var PAIRS = [
+          { wrap: '.ferr-info-tip', tip: '.ferr-info-bubble' },
+          { wrap: '.emblema-card, .emoji-card', tip: '.emblema-tooltip' },
+          { wrap: '.badge-card', tip: '.badge-tooltip' },
+          { wrap: '.badge-comunidade-wrapper', tip: '.badge-comunidade-tooltip' }
+        ];
+
+        function clampTooltip(wrapper, tip) {
+          if (!wrapper || !tip) return;
+          var vw = window.innerWidth || document.documentElement.clientWidth;
+          var margin = 12;
+          var wrapRect = wrapper.getBoundingClientRect();
+          var tipW = Math.min(tip.offsetWidth || 240, vw - margin * 2);
+          var idealLeft = wrapRect.left + (wrapRect.width / 2) - (tipW / 2);
+          var clampedLeft = Math.max(margin, Math.min(vw - margin - tipW, idealLeft));
+          var offsetLeft = clampedLeft - wrapRect.left;
+          var arrowLeft = Math.max(14, Math.min(tipW - 14, (wrapRect.left + wrapRect.width / 2) - clampedLeft));
+
+          tip.style.setProperty('--site-tt-left', offsetLeft + 'px');
+          tip.style.setProperty('--site-tt-arrow', arrowLeft + 'px');
+          tip.classList.add('tt-clamped');
+        }
+
+        function findPair(target) {
+          if (!target || !target.closest) return null;
+          for (var i = 0; i < PAIRS.length; i++) {
+            var w = target.closest(PAIRS[i].wrap);
+            if (w) {
+              var t = w.querySelector(PAIRS[i].tip);
+              if (t) return { wrap: w, tip: t };
+            }
+          }
+          return null;
+        }
+
+        document.addEventListener('mouseenter', function (e) {
+          var p = findPair(e.target);
+          if (p) clampTooltip(p.wrap, p.tip);
+        }, true);
+
+        document.addEventListener('focusin', function (e) {
+          var p = findPair(e.target);
+          if (p) clampTooltip(p.wrap, p.tip);
+        }, true);
+
+        document.addEventListener('click', function (e) {
+          var p = findPair(e.target);
+          if (p && e.target.closest('.ferr-info-tip, .badge-comunidade-wrapper')) {
+            e.preventDefault();
+            e.stopPropagation();
+            var wasOpen = p.wrap.classList.contains('tooltip-open');
+            document.querySelectorAll('.tooltip-open').forEach(function (el) { el.classList.remove('tooltip-open'); });
+            if (!wasOpen) {
+              p.wrap.classList.add('tooltip-open');
+              clampTooltip(p.wrap, p.tip);
+            }
+          } else {
+            document.querySelectorAll('.tooltip-open').forEach(function (el) { el.classList.remove('tooltip-open'); });
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          document.querySelectorAll('.tooltip-open').forEach(function (w) {
+            var p = findPair(w);
+            if (p) clampTooltip(p.wrap, p.tip);
+          });
+        });
+      })();
     </script>
   </body>
 </html>

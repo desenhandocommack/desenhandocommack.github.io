@@ -1636,3 +1636,38 @@ video {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+
+/* ==========================================================================
+   SISTEMA GLOBAL DE TOOLTIPS ANTI-CORTE (IGUAL AO CRONOGRAMA)
+   ========================================================================== */
+.ferr-info-bubble.tt-clamped,
+.emblema-tooltip.tt-clamped,
+.badge-tooltip.tt-clamped,
+.badge-comunidade-tooltip.tt-clamped {
+  left: var(--site-tt-left, 0px) !important;
+  right: auto !important;
+  max-width: min(260px, calc(100vw - 24px)) !important;
+  transform: translateY(0) !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+}
+
+.ferr-info-bubble.tt-clamped::after,
+.emblema-tooltip.tt-clamped::after,
+.badge-tooltip.tt-clamped::after,
+.badge-comunidade-tooltip.tt-clamped::after {
+  left: var(--site-tt-arrow, 50%) !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+}
+
+.ferr-info-tip.tooltip-open .ferr-info-bubble,
+.badge-comunidade-wrapper.tooltip-open .badge-comunidade-tooltip,
+.emblema-card.tooltip-open .emblema-tooltip,
+.emoji-card.tooltip-open .emblema-tooltip,
+.badge-card.tooltip-open .badge-tooltip {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}

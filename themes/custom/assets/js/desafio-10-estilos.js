@@ -85,6 +85,7 @@
 
   var gridEl = $('es-grid');
   var titleInput = $('es-title');
+  var boardTagEl = $('es-board-tag');
   var statusEl = $('es-status');
   var btnRollAll = $('es-roll-all');
   var btnOptsToggle = $('es-opts-toggle');
@@ -95,19 +96,32 @@
   var btnTheme = $('es-theme-toggle');
   var btnDownload = $('es-download');
   var chkMyStyle = $('es-my-style');
-  var layoutBtns = Array.prototype.slice.call(app.querySelectorAll('.es-seg-btn'));
+  var ratioBtns = Array.prototype.slice.call(app.querySelectorAll('.es-seg-btn'));
+  var countBtns = Array.prototype.slice.call(app.querySelectorAll('.es-count-btn'));
   var catBtns = Array.prototype.slice.call(app.querySelectorAll('.es-cat-pill'));
 
   var state = {
-    layout: 'horizontal',
+    ratio: '16:9',
+    count: 10,
     tplTheme: 'light',
     category: 'all',
     includeMyStyle: false,
     showNumbers: true,
     showUrl: true,
     showTitle: true,
-    slots: [] // 10 itens: { slug, name, bg, icon, tag, locked }
+    slots: [] // N itens: { slug, name, bg, icon, tag, locked }
   };
+
+  var GRID_LAYOUTS = {
+    '16:9': { 4: [4], 6: [3, 3], 9: [5, 4], 10: [5, 5], 12: [6, 6] },
+    '1:1':  { 4: [2, 2], 6: [3, 3], 9: [3, 3, 3], 10: [3, 4, 3], 12: [4, 4, 4] },
+    '4:5':  { 4: [2, 2], 6: [2, 2, 2], 9: [3, 3, 3], 10: [3, 4, 3], 12: [3, 3, 3, 3] }
+  };
+
+  function getRowsLayout(ratio, count) {
+    var byRatio = GRID_LAYOUTS[ratio] || GRID_LAYOUTS['16:9'];
+    return byRatio[count] || [5, 5];
+  }
 
   var statusTimer = null;
 
@@ -131,7 +145,7 @@
   function getPool() {
     if (state.category === 'all') return STYLES;
     var filtered = STYLES.filter(function (s) { return s.cat === state.category; });
-    return filtered.length >= 10 ? filtered : filtered.concat(STYLES.filter(function (s) { return s.cat !== state.category; }));
+    return filtered.length >= state.count ? filtered : filtered.concat(STYLES.filter(function (s) { return s.cat !== state.category; }));
   }
 
   function cloneStyle(s, locked) {
@@ -146,6 +160,8 @@
   }
 
   function rollAll(initial) {
+    var total = state.count;
+    state.slots.length = total;
     var used = {};
     if (state.includeMyStyle) {
       state.slots[0] = cloneStyle(MY_STYLE, true);
@@ -153,7 +169,7 @@
     }
 
     // Mantém slots travados
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < total; i++) {
       if (state.slots[i] && state.slots[i].locked) {
         used[state.slots[i].slug] = true;
       }
@@ -166,7 +182,7 @@
           .concat(shuffle(STYLES.filter(function (s) { return s.cat !== state.category; })));
 
     var cursor = 0;
-    for (var k = 0; k < 10; k++) {
+    for (var k = 0; k < total; k++) {
       if (state.includeMyStyle && k === 0) continue;
       if (state.slots[k] && state.slots[k].locked) continue;
 
@@ -179,6 +195,42 @@
 
     renderGrid();
     if (!initial) showStatus('Novos estilos sorteados!');
+  }
+
+  function setCount(newCount) {
+    var oldCount = state.count;
+    state.count = newCount;
+
+    // Atualiza título automaticamente apenas se ainda estiver no padrão "Desafio: X Estilos Diferentes"
+    if (/^Desafio:\s*\d+\s*Estilos Diferentes$/i.test((titleInput.value || '').trim())) {
+      titleInput.value = 'Desafio: ' + newCount + ' Estilos Diferentes';
+    }
+    if (boardTagEl) {
+      boardTagEl.textContent = newCount + ' Art Styles Challenge';
+    }
+
+    if (newCount < oldCount) {
+      state.slots = state.slots.slice(0, newCount);
+      applyVisualState();
+      renderGrid();
+      return;
+    }
+
+    // Mantém os estilos já existentes e completa apenas os novos slots
+    var used = {};
+    state.slots.forEach(function (s) { if (s) used[s.slug] = true; });
+    var pool = shuffle(getPool());
+    var cursor = 0;
+    for (var i = state.slots.length; i < newCount; i++) {
+      while (cursor < pool.length && used[pool[cursor].slug]) cursor++;
+      var picked = pool[cursor] || STYLES[i % STYLES.length];
+      cursor++;
+      used[picked.slug] = true;
+      state.slots.push(cloneStyle(picked, false));
+    }
+
+    applyVisualState();
+    renderGrid();
   }
 
   function rerollOne(idx) {
@@ -207,13 +259,22 @@
   }
 
   function applyVisualState() {
-    app.setAttribute('data-layout', state.layout);
+    app.setAttribute('data-ratio', state.ratio);
+    app.setAttribute('data-count', String(state.count));
     app.setAttribute('data-tpl-theme', state.tplTheme);
     app.setAttribute('data-hide-numbers', String(!state.showNumbers));
     app.setAttribute('data-hide-title', String(!state.showTitle));
 
-    layoutBtns.forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-layout') === state.layout);
+    var rowsLayout = getRowsLayout(state.ratio, state.count);
+    var maxCols = Math.max.apply(null, rowsLayout);
+    gridEl.style.setProperty('--es-cols', String(maxCols));
+
+    ratioBtns.forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-ratio') === state.ratio);
+    });
+
+    countBtns.forEach(function (b) {
+      b.classList.toggle('is-active', Number(b.getAttribute('data-count')) === state.count);
     });
 
     catBtns.forEach(function (b) {
@@ -347,24 +408,36 @@
   }
 
   function downloadTemplatePNG() {
-    showStatus('Gerando template em alta resolução...');
-    var isVertical = state.layout === 'vertical';
+    showStatus('Gerando template ' + state.ratio + ' em alta resolução...');
+    var ratio = state.ratio || '16:9';
     var isDark = state.tplTheme === 'dark';
 
-    var cols = isVertical ? 2 : 5;
-    var rows = isVertical ? 5 : 2;
-    var width = isVertical ? 1080 : 2100;
-    var pad = isVertical ? 44 : 56;
-    var headerH = isVertical ? 120 : 124;
-    var gapX = isVertical ? 28 : 30;
-    var gapY = isVertical ? 28 : 32;
-    var labelH = isVertical ? 64 : 66;
+    // Dimensões exatas para redes sociais
+    var specs = {
+      '16:9': { width: 1920, height: 1080, pad: 44, headerH: 108, gapX: 24, gapY: 24, labelH: 56 },
+      '1:1':  { width: 1600, height: 1600, pad: 48, headerH: 116, gapX: 24, gapY: 24, labelH: 56 },
+      '4:5':  { width: 1440, height: 1800, pad: 46, headerH: 116, gapX: 24, gapY: 24, labelH: 58 }
+    };
+    var cfg = specs[ratio] || specs['16:9'];
+    var width = cfg.width;
+    var height = cfg.height;
+    var pad = cfg.pad;
+    var headerH = cfg.headerH;
+    var gapX = cfg.gapX;
+    var gapY = cfg.gapY;
+    var labelH = cfg.labelH;
+    var rowsLayout = getRowsLayout(ratio, state.count);
+    var maxCols = Math.max.apply(null, rowsLayout);
+    var numRows = rowsLayout.length;
 
-    var cellW = Math.floor((width - pad * 2 - gapX * (cols - 1)) / cols);
-    var boxH = isVertical ? Math.round(cellW * 0.78) : cellW;
-    var cellH = boxH + labelH;
-    var bottomExtra = state.showUrl ? 28 : 4;
-    var height = pad * 2 + headerH + 24 + rows * cellH + (rows - 1) * gapY + bottomExtra;
+    var footerH = state.showUrl ? 32 : 8;
+    var startY = pad + headerH + 14;
+    var availW = width - pad * 2;
+    var availH = height - startY - pad - footerH;
+
+    var cellW = Math.floor((availW - gapX * (maxCols - 1)) / maxCols);
+    var cellH = Math.floor((availH - gapY * (numRows - 1)) / numRows);
+    var boxH = cellH - labelH;
 
     loadLogo('/images/logo.png').then(function (logo) {
       var canvas = document.createElement('canvas');
@@ -386,91 +459,107 @@
       // Cabeçalho: Logo (sempre fixo) + Título (opcional)
       var titleX = pad;
       if (logo) {
-        var lh = isVertical ? 66 : 74;
+        var lh = 68;
         var lw = (logo.width / logo.height) * lh;
         var lx = state.showTitle ? pad : Math.round((width - lw) / 2);
-        ctx.drawImage(logo, lx, pad + 20, lw, lh);
+        ctx.drawImage(logo, lx, pad + 18, lw, lh);
         titleX = pad + lw + 22;
       }
 
       if (state.showTitle) {
         var titleText = (titleInput.value || 'Desafio: 10 Estilos Diferentes').trim();
         ctx.fillStyle = isDark ? '#f8fafc' : '#173657';
-        ctx.font = '800 ' + (isVertical ? 34 : 44) + 'px Montserrat, Segoe UI, sans-serif';
+        ctx.font = '800 ' + (ratio === '4:5' ? 38 : 42) + 'px Montserrat, Segoe UI, sans-serif';
         ctx.textBaseline = 'middle';
-        ctx.fillText(titleText, titleX, pad + (isVertical ? 54 : 58), width - titleX - pad - 10);
+        ctx.fillText(titleText, titleX, pad + 54, width - titleX - pad - 10);
       }
 
       // Link do site no rodapé (opcional)
       if (state.showUrl) {
         ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-        ctx.font = '700 ' + (isVertical ? 18 : 20) + 'px Montserrat, Segoe UI, sans-serif';
+        ctx.font = '700 20px Montserrat, Segoe UI, sans-serif';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillText('desenhandocommack.com.br', width - pad, height - 22);
+        ctx.fillText('desenhandocommack.com.br', width - pad, height - 20);
         ctx.textAlign = 'left';
       }
 
-      // Quadros numerados (opcional) com os nomes dos estilos embaixo
-      var startY = pad + headerH + 16;
-      state.slots.forEach(function (slot, idx) {
-        var c = idx % cols;
-        var r = Math.floor(idx / cols);
-        var x = pad + c * (cellW + gapX);
+      // Quadros distribuídos em linhas centralizadas (5+5 no 16:9; 3+4+3 no 1:1 e 4:5)
+      var slotIdx = 0;
+      rowsLayout.forEach(function (colsInRow, r) {
+        var rowW = colsInRow * cellW + (colsInRow - 1) * gapX;
+        var rowStartX = Math.round((width - rowW) / 2);
         var y = startY + r * (cellH + gapY);
 
-        // Cartão externo
-        ctx.fillStyle = isDark ? '#131c33' : '#f8fafc';
-        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.32)' : 'rgba(23,54,87,0.16)';
-        ctx.lineWidth = 3;
-        roundRect(ctx, x, y, cellW, cellH, 18);
-        ctx.fill();
-        ctx.stroke();
+        for (var c = 0; c < colsInRow; c++) {
+          if (slotIdx >= state.slots.length) break;
+          var slot = state.slots[slotIdx];
+          var idx = slotIdx;
+          slotIdx++;
 
-        // Área limpa para desenhar
-        ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
-        ctx.strokeStyle = (idx % 2 === 0) ? 'rgba(254,85,189,0.55)' : 'rgba(43,184,252,0.55)';
-        ctx.lineWidth = 3;
-        roundRect(ctx, x + 10, y + 10, cellW - 20, boxH - 12, 12);
-        ctx.fill();
-        ctx.stroke();
+          var x = rowStartX + c * (cellW + gapX);
 
-        // Número discreto no cantinho (opcional)
-        if (state.showNumbers) {
-          ctx.fillStyle = (idx % 2 === 0) ? '#fe55bd' : '#2bb8fc';
-          ctx.font = '800 18px Montserrat, Segoe UI, sans-serif';
-          ctx.textBaseline = 'top';
-          ctx.fillText(String(idx + 1).padStart(2, '0'), x + 22, y + 20);
+          // Cartão externo
+          ctx.fillStyle = isDark ? '#131c33' : '#f8fafc';
+          ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.32)' : 'rgba(23,54,87,0.16)';
+          ctx.lineWidth = 3;
+          roundRect(ctx, x, y, cellW, cellH, 18);
+          ctx.fill();
+          ctx.stroke();
+
+          // Área limpa para desenhar
+          ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
+          ctx.strokeStyle = (idx % 2 === 0) ? 'rgba(254,85,189,0.55)' : 'rgba(43,184,252,0.55)';
+          ctx.lineWidth = 3;
+          roundRect(ctx, x + 10, y + 10, cellW - 20, boxH - 12, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          // Número discreto no cantinho (opcional)
+          if (state.showNumbers) {
+            ctx.fillStyle = (idx % 2 === 0) ? '#fe55bd' : '#2bb8fc';
+            ctx.font = '800 18px Montserrat, Segoe UI, sans-serif';
+            ctx.textBaseline = 'top';
+            ctx.fillText(String(idx + 1).padStart(2, '0'), x + 22, y + 20);
+          }
+
+          // Nome do estilo escrito embaixo do quadro
+          ctx.fillStyle = isDark ? '#f8fafc' : '#173657';
+          var label = (slot.name || ('Estilo ' + (idx + 1))).trim();
+          var fontSize = label.length > 18 ? 19 : (label.length > 13 ? 22 : 24);
+          ctx.font = '800 ' + fontSize + 'px Montserrat, Segoe UI, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, x + cellW / 2, y + boxH + labelH / 2 - 1, cellW - 24);
+          ctx.textAlign = 'left';
         }
-
-        // Nome do estilo escrito embaixo do quadro
-        ctx.fillStyle = isDark ? '#f8fafc' : '#173657';
-        var label = (slot.name || ('Estilo ' + (idx + 1))).trim();
-        var fontSize = label.length > 18 ? 20 : (label.length > 13 ? 23 : 26);
-        ctx.font = '800 ' + fontSize + 'px Montserrat, Segoe UI, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, x + cellW / 2, y + boxH + labelH / 2 - 1, cellW - 24);
-        ctx.textAlign = 'left';
       });
 
       var link = document.createElement('a');
-      link.download = 'desafio-10-estilos-' + (isVertical ? 'vertical' : 'horizontal') + '-mack.png';
+      var ratioSlug = ratio.replace(':', 'x');
+      link.download = 'desafio-' + state.count + '-estilos-' + ratioSlug + '-mack.png';
       link.href = canvas.toDataURL('image/png');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showStatus('Template PNG baixado! Pronto para desenhar.');
+      showStatus('Template ' + state.count + ' estilos (' + ratio + ' · ' + width + '×' + height + ') baixado!');
     });
   }
 
   /* ---------- Eventos ---------- */
   btnRollAll.addEventListener('click', function () { rollAll(false); });
 
-  layoutBtns.forEach(function (btn) {
+  ratioBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      state.layout = btn.getAttribute('data-layout') === 'vertical' ? 'vertical' : 'horizontal';
+      state.ratio = btn.getAttribute('data-ratio') || '16:9';
       applyVisualState();
+    });
+  });
+
+  countBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var n = Number(btn.getAttribute('data-count')) || 10;
+      if (n !== state.count) setCount(n);
     });
   });
 
