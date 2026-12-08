@@ -2661,6 +2661,30 @@
 
 
 
+  .semana-aviso-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 14px;
+    margin-bottom: 0.9rem;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(254, 85, 189, 0.12), rgba(43, 184, 252, 0.12));
+    border: 1px solid rgba(254, 85, 189, 0.28);
+    color: #173657;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .semana-aviso-banner .material-symbols-rounded {
+    font-size: 18px;
+    color: #fe55bd;
+    flex-shrink: 0;
+  }
+
   .calendario-semana-grid {
 
     display: grid;
@@ -3814,6 +3838,11 @@
           </div>
 
 
+
+          <div class="semana-aviso-banner" role="note">
+            <span class="material-symbols-rounded" aria-hidden="true">info</span>
+            <span><strong>Aviso:</strong> Não teremos lives esta semana.</span>
+          </div>
 
           <div id="calendario-semana-container" class="calendario-semana-grid">
 

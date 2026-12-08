@@ -259,3 +259,41 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Botão programado do vídeo de tour do setup */
+.estudio-tour-cta[hidden] {
+  display: none !important;
+}
+
+.estudio-tour-cta {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.estudio-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fe55bd, #2bb8fc);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgba(254, 85, 189, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.estudio-tour-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(43, 184, 252, 0.55);
+  filter: brightness(1.05);
+}
+
+.estudio-tour-btn .material-symbols-rounded {
+  font-size: 22px;
+}

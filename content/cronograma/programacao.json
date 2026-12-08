@@ -167,5 +167,15 @@
     "descricao": "Conteúdo exclusivo para todos os membros (Tier I e II).",
     "aviso": "Exclusivo para membros (Tier I e II)",
     "exclusivoMembros": true
+  },
+  {
+    "id": "video-meu-setup-09dez2026",
+    "tipo": "video",
+    "categoria": "Setup",
+    "capa": "/images/foto-meu-setup.png",
+    "link": "https://youtu.be/sQGC1HKaQSg",
+    "dataHora": "2026-12-09T11:00:00-03:00",
+    "titulo": "Meu setup pra desenhar, fazer lives e criar conteúdo",
+    "descricao": "Tour completo pelo meu setup para desenhar, fazer lives e criar conteúdo."
   }
 ]

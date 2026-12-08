@@ -91,6 +91,12 @@
           <div class="spec-value">SSD Crucial BX500 240GB</div>
         </div>
       </div>
+      <div id="estudio-tour-cta" class="estudio-tour-cta" hidden data-release="2026-12-09T11:00:00-03:00">
+        <a href="https://youtu.be/sQGC1HKaQSg" target="_blank" rel="noopener noreferrer" class="estudio-tour-btn">
+          <span class="material-symbols-rounded" aria-hidden="true">play_circle</span>
+          Assistir vídeo do meu setup no YouTube
+        </a>
+      </div>
     </div>
 
     <!-- CARD PERIFÉRICOS & ÁUDIO -->
@@ -167,17 +173,31 @@
           </div>
         </li>
         <li class="setup-item">
+          <span class="material-symbols-rounded setup-item-icon">chair</span>
+          <div class="setup-item-content">
+            <span class="setup-item-title">Cadeira</span>
+            <span class="setup-item-value">DXRACER Formula</span>
+          </div>
+        </li>
+        <li class="setup-item">
           <span class="material-symbols-rounded setup-item-icon">monitor</span>
           <div class="setup-item-content">
             <span class="setup-item-title">Monitores</span>
-            <span class="setup-item-value">Dell P2319H e LG 23MP55 (configuração de monitor duplo para maior produtividade)</span>
+            <span class="setup-item-value">Dell P2319H e LG 23MP55</span>
           </div>
         </li>
         <li class="setup-item">
           <span class="material-symbols-rounded setup-item-icon">settings_input_hdmi</span>
           <div class="setup-item-content">
             <span class="setup-item-title">Suportes Articulados</span>
-            <span class="setup-item-value">ELG F80N e ELG F160N de mesa</span>
+            <span class="setup-item-value">ELG F80N, ELG F160N e Suporte North Bayou H180</span>
+          </div>
+        </li>
+        <li class="setup-item">
+          <span class="material-symbols-rounded setup-item-icon">desktop_windows</span>
+          <div class="setup-item-content">
+            <span class="setup-item-title">Suporte de Gabinete</span>
+            <span class="setup-item-value">Slikdesk</span>
           </div>
         </li>
         <li class="setup-item">
@@ -237,4 +257,14 @@
     </div>
   </div>
 </div>
+<script>
+  (function () {
+    var cta = document.getElementById('estudio-tour-cta');
+    if (!cta) return;
+    var release = new Date(cta.getAttribute('data-release'));
+    if (!isNaN(release.getTime()) && new Date() >= release) {
+      cta.hidden = false;
+    }
+  })();
+</script>
 {{ end }}
