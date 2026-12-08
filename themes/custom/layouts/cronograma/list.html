@@ -2789,9 +2789,14 @@
     position: absolute;
     inset: 0;
     background: rgba(23, 54, 87, 0.55);
-    z-index: 1;
+    border-radius: inherit;
+    z-index: 3;
     pointer-events: none;
     transition: background 0.2s ease;
+  }
+
+  .cal-item-evento {
+    -webkit-tap-highlight-color: transparent;
   }
 
   .cal-item-evento:hover .cal-thumb-overlay-concluido {
@@ -2806,7 +2811,7 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    z-index: 2;
+    z-index: 4;
   }
 
   .cal-tag-tipo.tag-lancado .check-icon {
@@ -3096,6 +3101,8 @@
 
   .cal-thumb-wrap img {
 
+    display: block;
+
     width: 100%;
 
     height: 100%;
@@ -3108,10 +3115,10 @@
 
 
 
-  .cal-item-evento:hover .cal-thumb-wrap img {
-
-    transform: scale(1.06);
-
+  @media (hover: hover) {
+    .cal-item-evento:hover .cal-thumb-wrap:not(.thumb-membros-border) img {
+      transform: scale(1.06);
+    }
   }
 
 
@@ -3150,6 +3157,8 @@
     top: 4px;
 
     left: 4px;
+
+    z-index: 4;
 
     font-size: 0.6rem;
 
@@ -3841,7 +3850,7 @@
 
           <div class="semana-aviso-banner" role="note">
             <span class="material-symbols-rounded" aria-hidden="true">info</span>
-            <span><strong>Aviso:</strong> Não teremos lives esta semana.</span>
+            <span><strong>Aviso:</strong> Não teremos lives esta semana (procrastinando com sucesso XD)</span>
           </div>
 
           <div id="calendario-semana-container" class="calendario-semana-grid">
