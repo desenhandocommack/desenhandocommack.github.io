@@ -177,5 +177,15 @@
     "dataHora": "2026-12-09T11:00:00-03:00",
     "titulo": "Meu setup pra desenhar, fazer lives e criar conteúdo",
     "descricao": "Tour completo pelo meu setup para desenhar, fazer lives e criar conteúdo."
+  },
+  {
+    "id": "video-corrigindo-desenhos-no-krita-11dez2026",
+    "tipo": "video",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/corrigindo-desenhos-no-krita_thumb1.png",
+    "link": "https://youtu.be/nFHkM3fsotg",
+    "dataHora": "2026-12-11T11:00:00-03:00",
+    "titulo": "1 erro bobo que deixava esse desenho duro | Desenhe comigo",
+    "descricao": "Desenhando e corrigindo um detalhe simples que fazia toda a diferença na fluidez do desenho no Krita."
   }
 ]
