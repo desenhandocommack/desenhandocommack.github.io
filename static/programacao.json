@@ -189,14 +189,15 @@
     "descricao": "Nossa série Desenhe comigo continua... e nesse vídeo eu pego um rascunho antigo meu pra mostrar o que eu mudaria hoje nele, mantendo o máximo do desenho original mas fazendo algumas melhorias."
   },
   {
-    "id": "live-14dez2026",
+    "id": "live-15dez2026",
     "tipo": "live",
     "categoria": "Desenho",
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
     "link": "https://www.youtube.com/@desenhandocommack",
-    "dataHora": "2026-12-14T19:00:00-03:00",
+    "dataHora": "2026-12-15T19:00:00-03:00",
     "titulo": "Desenhe comigo",
-    "descricao": "Live de desenho ao vivo no YouTube."
+    "descricao": "Live de desenho ao vivo no YouTube.",
+    "aviso": "Adiada de segunda"
   },
   {
     "id": "live-16dez2026",
