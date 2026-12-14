@@ -187,5 +187,25 @@
     "dataHora": "2026-12-11T11:00:00-03:00",
     "titulo": "Melhorando um desenho no Krita com poucos ajustes",
     "descricao": "Nossa série Desenhe comigo continua... e nesse vídeo eu pego um rascunho antigo meu pra mostrar o que eu mudaria hoje nele, mantendo o máximo do desenho original mas fazendo algumas melhorias."
+  },
+  {
+    "id": "live-14dez2026",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.webp",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2026-12-14T19:00:00-03:00",
+    "titulo": "Desenhe comigo",
+    "descricao": "Live de desenho ao vivo no YouTube."
+  },
+  {
+    "id": "live-16dez2026",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.webp",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2026-12-16T19:00:00-03:00",
+    "titulo": "Desenhe comigo",
+    "descricao": "Live de desenho ao vivo no YouTube."
   }
 ]
