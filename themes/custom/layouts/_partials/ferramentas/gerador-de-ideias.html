@@ -1,0 +1,162 @@
+<div id="gi-app" class="gi-app" data-theme="light" data-live="false" data-adj="false">
+  <!-- Barra superior clean -->
+  <header class="gi-header">
+    <div class="gi-brand">
+      <img src="/images/logo.png" alt="Desenhando com Mack" class="gi-logo" />
+      <div class="gi-brand-text">
+        <span class="gi-brand-title">Gerador de Ideias</span>
+        <span class="gi-brand-sub">3 categorias + Adjetivo opcional</span>
+      </div>
+    </div>
+
+    <div class="gi-controls">
+      <button type="button" id="gi-adj-btn" class="gi-icon-btn gi-adj-btn" aria-pressed="false" title="Ativar ou desativar a categoria opcional de Adjetivo">
+        <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+        <span class="gi-adj-label">+ Adjetivo</span>
+      </button>
+
+      <button type="button" id="gi-live-btn" class="gi-icon-btn" aria-pressed="false" title="Modo Live: deixa a tela ainda mais limpa para transmissões (atalho: H)">
+        <span class="material-symbols-rounded" aria-hidden="true">live_tv</span>
+        <span class="gi-btn-label">Modo Live</span>
+      </button>
+
+      <button type="button" id="gi-theme-btn" class="gi-icon-btn" title="Alternar entre tema Escuro e Claro">
+        <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+        <span class="gi-btn-label gi-theme-label">Escuro</span>
+      </button>
+
+      <button type="button" id="gi-fs-btn" class="gi-icon-btn" title="Abrir em tela cheia (atalho: F)">
+        <span class="material-symbols-rounded" aria-hidden="true">fullscreen</span>
+        <span class="gi-btn-label gi-fs-label">Tela cheia</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Palco principal com as 3 categorias -->
+  <div class="gi-stage">
+    <div class="gi-grid" role="region" aria-label="Categorias sorteadas">
+      <!-- Categoria 1 -->
+      <article class="gi-card gi-card--cat1" data-cat="0">
+        <div class="gi-card-top">
+          <span class="gi-cat-badge">
+            <span class="material-symbols-rounded" aria-hidden="true">pets</span>
+            <span>Criatura</span>
+          </span>
+          <div class="gi-card-actions">
+            <button type="button" class="gi-mini-btn gi-lock-btn" data-cat="0" aria-pressed="false" title="Travar esta categoria">
+              <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+            </button>
+            <button type="button" class="gi-mini-btn gi-reroll-btn" data-cat="0" title="Sortear apenas Animal / Criatura">
+              <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+            </button>
+          </div>
+        </div>
+        <div class="gi-card-body">
+          <p id="gi-word-0" class="gi-word" aria-live="polite">—</p>
+        </div>
+      </article>
+
+      <!-- Categoria 2 -->
+      <article class="gi-card gi-card--cat2" data-cat="1">
+        <div class="gi-card-top">
+          <span class="gi-cat-badge">
+            <span class="material-symbols-rounded" aria-hidden="true">badge</span>
+            <span>Profissão</span>
+          </span>
+          <div class="gi-card-actions">
+            <button type="button" class="gi-mini-btn gi-lock-btn" data-cat="1" aria-pressed="false" title="Travar esta categoria">
+              <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+            </button>
+            <button type="button" class="gi-mini-btn gi-reroll-btn" data-cat="1" title="Sortear apenas Profissão">
+              <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+            </button>
+          </div>
+        </div>
+        <div class="gi-card-body">
+          <p id="gi-word-1" class="gi-word" aria-live="polite">—</p>
+        </div>
+      </article>
+
+      <!-- Categoria Opcional: Adjetivo (logo após Profissão) -->
+      <article id="gi-card-adj" class="gi-card gi-card--cat4" data-cat="3" hidden>
+        <div class="gi-card-top">
+          <span class="gi-cat-badge">
+            <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+            <span>Adjetivo</span>
+          </span>
+          <div class="gi-card-actions">
+            <button type="button" class="gi-mini-btn gi-lock-btn" data-cat="3" aria-pressed="false" title="Travar esta categoria">
+              <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+            </button>
+            <button type="button" class="gi-mini-btn gi-reroll-btn" data-cat="3" title="Sortear apenas Adjetivo">
+              <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+            </button>
+          </div>
+        </div>
+        <div class="gi-card-body">
+          <p id="gi-word-3" class="gi-word" aria-live="polite">—</p>
+        </div>
+      </article>
+
+      <!-- Categoria 3 -->
+      <article class="gi-card gi-card--cat3" data-cat="2">
+        <div class="gi-card-top">
+          <span class="gi-cat-badge">
+            <span class="material-symbols-rounded" aria-hidden="true">category</span>
+            <span>Objeto</span>
+          </span>
+          <div class="gi-card-actions">
+            <button type="button" class="gi-mini-btn gi-complex-btn" data-cat="2" aria-pressed="false" title="Deixar mais complexo: adiciona um detalhe ao objeto (ex: mágico, congelado)">
+              <span class="material-symbols-rounded" aria-hidden="true">auto_fix_high</span>
+            </button>
+            <button type="button" class="gi-mini-btn gi-lock-btn" data-cat="2" aria-pressed="false" title="Travar esta categoria">
+              <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+            </button>
+            <button type="button" class="gi-mini-btn gi-reroll-btn" data-cat="2" title="Sortear apenas Objeto">
+              <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+            </button>
+          </div>
+        </div>
+        <div class="gi-card-body">
+          <p id="gi-word-2" class="gi-word" aria-live="polite">—</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Resumo da combinação + botão copiar -->
+    <div class="gi-summary-bar">
+      <div id="gi-summary-text" class="gi-summary-text" aria-live="polite"></div>
+      <button type="button" id="gi-copy-btn" class="gi-copy-btn" title="Copiar combinação para a área de transferência">
+        <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+        <span class="gi-copy-label">Copiar</span>
+      </button>
+    </div>
+
+    <!-- Ação principal -->
+    <div class="gi-main-actions">
+      <button type="button" id="gi-roll-all" class="gi-roll-btn">
+        <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+        <span>Sortear Nova Ideia</span>
+      </button>
+
+      <button type="button" id="gi-unlock-all" class="gi-unlock-btn" hidden title="Destravar todas as categorias">
+        <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+        <span>Destravar todos</span>
+      </button>
+    </div>
+
+    <p class="gi-shortcut-hint">Dica: aperte <kbd>Espaço</kbd> para sortear · <kbd>H</kbd> para Modo Live · <kbd>F</kbd> para Tela cheia</p>
+  </div>
+
+  <!-- Histórico recente (oculto no Modo Live) -->
+  <section id="gi-history-wrap" class="gi-history" aria-label="Últimas ideias sorteadas" hidden>
+    <div class="gi-history-head">
+      <span class="gi-history-title">
+        <span class="material-symbols-rounded" aria-hidden="true">history</span>
+        Recentes
+      </span>
+      <button type="button" id="gi-history-clear" class="gi-history-clear">Limpar</button>
+    </div>
+    <ul id="gi-history-list" class="gi-history-list"></ul>
+  </section>
+</div>
