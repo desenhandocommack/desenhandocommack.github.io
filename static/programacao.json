@@ -214,5 +214,15 @@
     "supporters": [
       "Seu Pedilhi"
     ]
+  },
+  {
+    "id": "video-como-colorir-no-krita-sem-vazar-18dez2026",
+    "tipo": "video",
+    "categoria": "Tutorial Krita",
+    "capa": "/images/cronograma/como-colorir-no-krita-sem-vazar_balde-de-tinta.webp",
+    "link": "https://youtu.be/Vof8kWbw0Ds",
+    "dataHora": "2026-12-18T11:00:00-03:00",
+    "titulo": "Como colorir no Krita sem vazar e sem borda branca",
+    "descricao": "Se o balde de tinta vive vazando no seu desenho ou deixando aquela borda branca feia em volta da lineart, assista esse vídeo. Nele eu mostro o jeito mais rápido de colorir no Krita usando camadas e o balde de tinta."
   }
 ]
