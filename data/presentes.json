@@ -13,10 +13,30 @@
     },
     "gifts": [
       {
-        "title": "Fanart da skin Minecraft",
+        "title": "Fanart e DTIYS do Juan",
         "image": "/images/presentes/juan_15maio2024.png",
         "date": "2024-05-15",
-        "description": "Juan fez uma fanart no estilo dele da skin minecraft que eu ganhei do Jaum."
+        "description": "Fanart da skin Minecraft que eu ganhei do Jaum e artes enviadas pelo Juan no desafio DTIYS!",
+        "gallery": [
+          {
+            "type": "image",
+            "src": "/images/presentes/juan_15maio2024.png",
+            "thumb": "/images/presentes/juan_15maio2024.png",
+            "title": "Fanart da skin Minecraft"
+          },
+          {
+            "type": "image",
+            "src": "/images/presentes/dtiys-juan.webp",
+            "thumb": "/images/presentes/dtiys-juan.webp",
+            "title": "DTIYS do Juan"
+          },
+          {
+            "type": "image",
+            "src": "/images/presentes/dtiys-2-juan.webp",
+            "thumb": "/images/presentes/dtiys-2-juan.webp",
+            "title": "DTIYS do Juan #2"
+          }
+        ]
       }
     ]
   },

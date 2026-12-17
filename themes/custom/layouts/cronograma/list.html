@@ -3707,12 +3707,12 @@
   .crono-mural-modal {
     position: fixed;
     inset: 0;
-    z-index: 2000;
+    z-index: 20000;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px;
-    background: rgba(8, 13, 26, 0.88);
+    padding: 16px;
+    background: rgba(8, 13, 26, 0.9);
     backdrop-filter: blur(8px);
   }
 
@@ -3825,31 +3825,41 @@
   }
 
   .crono-mural-body {
-    padding: 14px;
-    overflow: auto;
+    padding: 12px;
+    overflow: hidden;
     background: #0b1120;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  /* Por padrão abre no tamanho original (100%) sem embaçar */
+  /* Por padrão ajusta perfeitamente à tela sem barra de rolagem */
   .crono-mural-img {
-    display: inline-block;
+    display: block;
+    max-width: calc(96vw - 28px);
+    max-height: calc(94vh - 82px);
     width: auto;
     height: auto;
-    max-width: none;
-    max-height: none;
+    object-fit: contain;
     border-radius: 8px;
-    cursor: zoom-out;
+    cursor: zoom-in;
     user-select: auto;
     -webkit-user-select: auto;
     pointer-events: auto;
   }
 
-  .crono-mural-modal.is-fit .crono-mural-img {
-    max-width: 100%;
-    max-height: 82vh;
-    object-fit: contain;
-    cursor: zoom-in;
+  /* Ao clicar na imagem ou no botão "Zoom 100%", mostra em tamanho real (100%) com rolagem */
+  .crono-mural-modal.is-zoomed .crono-mural-body {
+    overflow: auto;
+    display: block;
+    text-align: center;
+  }
+
+  .crono-mural-modal.is-zoomed .crono-mural-img {
+    display: inline-block;
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
   }
 
 </style>
@@ -5051,15 +5061,15 @@
 
       function syncMuralZoomUI() {
         if (!muralModal || !muralZoomBtn || !muralZoomLabel) return;
-        const isFit = muralModal.classList.contains("is-fit");
+        const isZoomed = muralModal.classList.contains("is-zoomed");
         const icon = muralZoomBtn.querySelector(".material-symbols-rounded");
-        if (icon) icon.textContent = isFit ? "zoom_in" : "fit_screen";
-        muralZoomLabel.textContent = isFit ? "Tamanho original" : "Ajustar à tela";
+        if (icon) icon.textContent = isZoomed ? "fit_screen" : "zoom_in";
+        muralZoomLabel.textContent = isZoomed ? "Ajustar à tela" : "Tamanho original";
       }
 
       function toggleMuralZoom() {
         if (!muralModal) return;
-        muralModal.classList.toggle("is-fit");
+        muralModal.classList.toggle("is-zoomed");
         syncMuralZoomUI();
       }
 
@@ -5069,7 +5079,7 @@
         muralImg.alt = "Mural da Live";
         if (muralTitle) muralTitle.textContent = "Mural da Live";
         if (muralOpenTab) muralOpenTab.href = src;
-        muralModal.classList.remove("is-fit");
+        muralModal.classList.remove("is-zoomed");
         syncMuralZoomUI();
         muralModal.hidden = false;
         document.body.style.overflow = "hidden";
@@ -5154,9 +5164,9 @@
             <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
             <span id="crono-mural-copy-label">Copiar imagem</span>
           </button>
-          <button type="button" id="crono-mural-zoom" class="crono-mural-btn-pill" title="Alternar entre tamanho original (100%) e ajustar à tela">
-            <span class="material-symbols-rounded" aria-hidden="true">fit_screen</span>
-            <span id="crono-mural-zoom-label">Ajustar à tela</span>
+          <button type="button" id="crono-mural-zoom" class="crono-mural-btn-pill" title="Alternar entre ajustar à tela e tamanho original (100%)">
+            <span class="material-symbols-rounded" aria-hidden="true">zoom_in</span>
+            <span id="crono-mural-zoom-label">Tamanho original</span>
           </button>
           <a id="crono-mural-open-tab" class="crono-mural-icon-btn" href="#" target="_blank" rel="noopener noreferrer" title="Abrir imagem em nova aba">
             <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
