@@ -193,9 +193,10 @@
     "tipo": "live",
     "categoria": "Desenho",
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
-    "link": "https://www.youtube.com/@desenhandocommack",
+    "link": "https://youtube.com/live/F40xjnpeAT4",
     "dataHora": "2026-12-15T19:00:00-03:00",
     "titulo": "Desenhe comigo",
+    "duration": "2h44min",
     "descricao": "Live de desenho ao vivo no YouTube.",
     "aviso": "Adiada de segunda"
   },
@@ -204,9 +205,14 @@
     "tipo": "live",
     "categoria": "Desenho",
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
-    "link": "https://www.youtube.com/@desenhandocommack",
+    "link": "https://youtube.com/live/ogYfgTz0UqA",
     "dataHora": "2026-12-16T19:00:00-03:00",
     "titulo": "Desenhe comigo",
-    "descricao": "Live de desenho ao vivo no YouTube."
+    "duration": "3h6min",
+    "descricao": "Live de desenho ao vivo no YouTube.",
+    "mural": "/images/cronograma/mural/live-16-12-2026.webp",
+    "supporters": [
+      "Seu Pedilhi"
+    ]
   }
 ]

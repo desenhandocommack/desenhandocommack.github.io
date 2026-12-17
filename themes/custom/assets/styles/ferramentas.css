@@ -7756,8 +7756,70 @@ a.ferr-card:hover .ferr-card-cta {
   aspect-ratio: 9 / 16;
 }
 
-/* Modo Painel Sem Bordas */
+/* Aviso de overflow/corte no Mural de Imagens */
+.mu-overflow-warn[hidden] {
+  display: none !important;
+}
+
+.mu-overflow-warn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #b45309;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mu-app[data-theme="dark"] .mu-overflow-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+}
+
+.mu-overflow-warn .material-symbols-rounded {
+  font-size: 20px;
+  color: #f59e0b;
+  flex: 0 0 auto;
+}
+
+.mu-overflow-text {
+  flex: 1 1 auto;
+}
+
+.mu-overflow-fix[hidden] {
+  display: none !important;
+}
+
+.mu-overflow-fix {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mu-overflow-fix:hover {
+  filter: brightness(1.08);
+}
+
+/* Modo Painel Sem Bordas (mantém o título editável limpo, sem faixa colorida superior) */
 .mu-app[data-borderless="true"] .mu-board-head {
+  padding: 12px 18px;
+}
+
+.mu-app[data-borderless="true"] .mu-board-head::before {
   display: none;
 }
 

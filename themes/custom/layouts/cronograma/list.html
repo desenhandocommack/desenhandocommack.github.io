@@ -3660,7 +3660,197 @@
     color: var(--brand-dark, #173657);
   }
 
+  /* Botão bem pequeno de Mural ao lado das lives */
+  .btn-live-mural {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(254, 85, 189, 0.35);
+    background: linear-gradient(135deg, rgba(254, 85, 189, 0.12), rgba(43, 184, 252, 0.14));
+    color: #c0267d;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
 
+  .btn-live-mural .material-symbols-rounded {
+    font-size: 14px;
+  }
+
+  .btn-live-mural:hover {
+    background: linear-gradient(135deg, #fe55bd, #2bb8fc);
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .cal-btn-mural {
+    padding: 2px 7px;
+    font-size: 0.68rem;
+  }
+
+  .cal-btn-mural .material-symbols-rounded {
+    font-size: 13px;
+  }
+
+  /* Modal do Mural da Live */
+  .crono-mural-modal[hidden] {
+    display: none !important;
+  }
+
+  .crono-mural-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(8, 13, 26, 0.88);
+    backdrop-filter: blur(8px);
+  }
+
+  .crono-mural-dialog {
+    position: relative;
+    max-width: 96vw;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.65);
+  }
+
+  .crono-mural-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #131c33;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    color: #f8fafc;
+  }
+
+  .crono-mural-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .crono-mural-title .material-symbols-rounded {
+    font-size: 19px;
+    color: #fe55bd;
+    flex: 0 0 auto;
+  }
+
+  .crono-mural-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .crono-mural-icon-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+
+  .crono-mural-icon-btn:hover {
+    background: #fe55bd;
+    border-color: transparent;
+    color: #ffffff;
+  }
+
+  .crono-mural-icon-btn .material-symbols-rounded {
+    font-size: 18px;
+  }
+
+  .crono-mural-btn-pill {
+    height: 32px;
+    padding: 0 11px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .crono-mural-btn-pill .material-symbols-rounded {
+    font-size: 16px;
+  }
+
+  .crono-mural-btn-pill:hover {
+    background: #2bb8fc;
+    border-color: transparent;
+    color: #ffffff;
+  }
+
+  .crono-mural-btn-pill.is-copied {
+    background: #16a34a;
+    border-color: transparent;
+    color: #ffffff;
+  }
+
+  .crono-mural-body {
+    padding: 14px;
+    overflow: auto;
+    background: #0b1120;
+    text-align: center;
+  }
+
+  /* Por padrão abre no tamanho original (100%) sem embaçar */
+  .crono-mural-img {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    border-radius: 8px;
+    cursor: zoom-out;
+    user-select: auto;
+    -webkit-user-select: auto;
+    pointer-events: auto;
+  }
+
+  .crono-mural-modal.is-fit .crono-mural-img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
 
 </style>
 
@@ -4114,11 +4304,20 @@
 
                 <div class="historico-bottom-row">
 
-                  <div>
+                  <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 
                     {{ with $category }}
 
                       <span class="badge-category">{{ . }}</span>
+
+                    {{ end }}
+
+                    {{ if .mural }}
+
+                      <button type="button" class="btn-live-mural" data-mural-src="{{ .mural }}" data-mural-title="Mural da Live" title="Abrir Mural da Live">
+                        <span class="material-symbols-rounded" aria-hidden="true">collections</span>
+                        Mural da Live
+                      </button>
 
                     {{ end }}
 
@@ -4458,6 +4657,12 @@
                     <div class="cal-evento-meta-row">
                       <span class="cal-tag-horario ${ehPassado ? 'horario-lancado' : ''}">${horaStr}</span>
                       ${avisoHtml}
+                      ${ev.mural ? `
+                        <button type="button" class="btn-live-mural cal-btn-mural" data-mural-src="${ev.mural}" data-mural-title="Mural da Live" title="Abrir Mural da Live">
+                          <span class="material-symbols-rounded" aria-hidden="true">collections</span>
+                          Mural da Live
+                        </button>
+                      ` : ''}
                     </div>
 
                     <span class="cal-evento-titulo">${ev.titulo}</span>
@@ -4636,6 +4841,12 @@
                       <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 
                         ${item.categoria ? `<span class="badge-category">${item.categoria}</span>` : ''}
+                        ${item.mural ? `
+                          <button type="button" class="btn-live-mural" data-mural-src="${item.mural}" data-mural-title="Mural da Live" title="Abrir Mural da Live">
+                            <span class="material-symbols-rounded" aria-hidden="true">collections</span>
+                            Mural da Live
+                          </button>
+                        ` : ''}
                         ${ehVideoMembrosHist ? `
                           <a href="https://www.youtube.com/channel/UC6YRUJ8u87onWYaVjFiSbCw/join" target="_blank" rel="noopener noreferrer" class="historico-tier-btn" title="${item.aviso || 'Apenas para membros Tier II'}">
                             <span class="material-symbols-rounded">stars</span>
@@ -4826,9 +5037,140 @@
       window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
       updateBackToTopVisibility();
 
+      // Modal para abrir o Mural de artes das lives
+      const muralModal = document.getElementById("cronograma-mural-modal");
+      const muralImg = document.getElementById("crono-mural-img");
+      const muralTitle = document.getElementById("crono-mural-title-text");
+      const muralOpenTab = document.getElementById("crono-mural-open-tab");
+      const muralCopyBtn = document.getElementById("crono-mural-copy");
+      const muralCopyLabel = document.getElementById("crono-mural-copy-label");
+      const muralZoomBtn = document.getElementById("crono-mural-zoom");
+      const muralZoomLabel = document.getElementById("crono-mural-zoom-label");
+      const muralClose = document.getElementById("crono-mural-close");
+      let muralCopyTimer = null;
+
+      function syncMuralZoomUI() {
+        if (!muralModal || !muralZoomBtn || !muralZoomLabel) return;
+        const isFit = muralModal.classList.contains("is-fit");
+        const icon = muralZoomBtn.querySelector(".material-symbols-rounded");
+        if (icon) icon.textContent = isFit ? "zoom_in" : "fit_screen";
+        muralZoomLabel.textContent = isFit ? "Tamanho original" : "Ajustar à tela";
+      }
+
+      function toggleMuralZoom() {
+        if (!muralModal) return;
+        muralModal.classList.toggle("is-fit");
+        syncMuralZoomUI();
+      }
+
+      function openLiveMural(src) {
+        if (!muralModal || !muralImg || !src) return;
+        muralImg.src = src;
+        muralImg.alt = "Mural da Live";
+        if (muralTitle) muralTitle.textContent = "Mural da Live";
+        if (muralOpenTab) muralOpenTab.href = src;
+        muralModal.classList.remove("is-fit");
+        syncMuralZoomUI();
+        muralModal.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLiveMural() {
+        if (!muralModal) return;
+        muralModal.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      async function copyMuralImage() {
+        if (!muralImg || !muralImg.complete || !muralImg.naturalWidth) return;
+        const setFeedback = (text, ok) => {
+          if (!muralCopyBtn || !muralCopyLabel) return;
+          muralCopyLabel.textContent = text;
+          muralCopyBtn.classList.toggle("is-copied", Boolean(ok));
+          clearTimeout(muralCopyTimer);
+          muralCopyTimer = setTimeout(() => {
+            muralCopyLabel.textContent = "Copiar imagem";
+            muralCopyBtn.classList.remove("is-copied");
+          }, 1800);
+        };
+
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = muralImg.naturalWidth;
+          canvas.height = muralImg.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(muralImg, 0, 0);
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+          if (blob && navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            setFeedback("Copiada!", true);
+            return;
+          }
+          setFeedback("Clique direito → Copiar", false);
+        } catch (err) {
+          setFeedback("Clique direito → Copiar", false);
+        }
+      }
+
+      if (muralCopyBtn) muralCopyBtn.addEventListener("click", copyMuralImage);
+      if (muralZoomBtn) muralZoomBtn.addEventListener("click", toggleMuralZoom);
+      if (muralImg) muralImg.addEventListener("click", toggleMuralZoom);
+
+      document.addEventListener("click", (e) => {
+        const muralBtn = e.target.closest && e.target.closest(".btn-live-mural");
+        if (muralBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          openLiveMural(muralBtn.getAttribute("data-mural-src"), muralBtn.getAttribute("data-mural-title"));
+        }
+      });
+
+      if (muralClose) muralClose.addEventListener("click", closeLiveMural);
+      if (muralModal) {
+        muralModal.addEventListener("click", (e) => {
+          if (e.target === muralModal) closeLiveMural();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && muralModal && !muralModal.hidden) {
+          closeLiveMural();
+        }
+      });
+
     });
 
   </script>
+
+  <!-- Modal Lightbox do Mural da Live -->
+  <div id="cronograma-mural-modal" class="crono-mural-modal" hidden role="dialog" aria-modal="true" aria-label="Mural de artes da live">
+    <div class="crono-mural-dialog">
+      <div class="crono-mural-head">
+        <span class="crono-mural-title">
+          <span class="material-symbols-rounded" aria-hidden="true">collections</span>
+          <span id="crono-mural-title-text">Mural da Live</span>
+        </span>
+        <div class="crono-mural-actions">
+          <button type="button" id="crono-mural-copy" class="crono-mural-btn-pill" title="Copiar imagem em resolução original">
+            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+            <span id="crono-mural-copy-label">Copiar imagem</span>
+          </button>
+          <button type="button" id="crono-mural-zoom" class="crono-mural-btn-pill" title="Alternar entre tamanho original (100%) e ajustar à tela">
+            <span class="material-symbols-rounded" aria-hidden="true">fit_screen</span>
+            <span id="crono-mural-zoom-label">Ajustar à tela</span>
+          </button>
+          <a id="crono-mural-open-tab" class="crono-mural-icon-btn" href="#" target="_blank" rel="noopener noreferrer" title="Abrir imagem em nova aba">
+            <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+          </a>
+          <button type="button" id="crono-mural-close" class="crono-mural-icon-btn" title="Fechar (Esc)" aria-label="Fechar mural">
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+      <div class="crono-mural-body">
+        <img id="crono-mural-img" class="crono-mural-img" src="" alt="Mural da Live" />
+      </div>
+    </div>
+  </div>
 
 </section>
 
