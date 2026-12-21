@@ -224,5 +224,35 @@
     "dataHora": "2026-12-18T11:00:00-03:00",
     "titulo": "Como colorir no Krita sem vazar e sem borda branca",
     "descricao": "Se o balde de tinta vive vazando no seu desenho ou deixando aquela borda branca feia em volta da lineart, assista esse vídeo. Nele eu mostro o jeito mais rápido de colorir no Krita usando camadas e o balde de tinta."
+  },
+  {
+    "id": "live-21dez2026",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.webp",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2026-12-21T19:00:00-03:00",
+    "titulo": "Desenhe comigo",
+    "descricao": "Live de desenho ao vivo no YouTube."
+  },
+  {
+    "id": "live-22dez2026",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.webp",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2026-12-22T19:00:00-03:00",
+    "titulo": "Desenhe comigo",
+    "descricao": "Live de desenho ao vivo no YouTube."
+  },
+  {
+    "id": "live-23dez2026",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.webp",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2026-12-23T19:00:00-03:00",
+    "titulo": "Desenhe comigo",
+    "descricao": "Live de desenho ao vivo no YouTube."
   }
 ]
