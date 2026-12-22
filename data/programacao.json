@@ -230,10 +230,15 @@
     "tipo": "live",
     "categoria": "Desenho",
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
-    "link": "https://www.youtube.com/@desenhandocommack",
-    "dataHora": "2026-12-21T19:00:00-03:00",
+    "link": "https://youtube.com/live/diyTbQDmcVY",
+    "dataHora": "2026-12-21T19:30:00-03:00",
     "titulo": "Desenhe comigo",
-    "descricao": "Live de desenho ao vivo no YouTube."
+    "duration": "2h16min",
+    "descricao": "Live de desenho ao vivo no YouTube.",
+    "mural": "/images/cronograma/mural/artes-do-chat-live-21-12-2026-painel-1x1.webp",
+    "supporters": [
+      "Ikazemin"
+    ]
   },
   {
     "id": "live-22dez2026",
@@ -241,7 +246,7 @@
     "categoria": "Desenho",
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
     "link": "https://www.youtube.com/@desenhandocommack",
-    "dataHora": "2026-12-22T19:00:00-03:00",
+    "dataHora": "2026-12-22T19:30:00-03:00",
     "titulo": "Desenhe comigo",
     "descricao": "Live de desenho ao vivo no YouTube."
   }
