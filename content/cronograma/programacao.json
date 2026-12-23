@@ -195,7 +195,7 @@
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
     "link": "https://youtube.com/live/F40xjnpeAT4",
     "dataHora": "2026-12-15T19:00:00-03:00",
-    "titulo": "Desenhe comigo",
+    "titulo": "Desenhando Brinquedos e Coisas Nostálgicas 👵",
     "duration": "2h44min",
     "descricao": "Live de desenho ao vivo no YouTube.",
     "aviso": "Adiada de segunda"
@@ -207,7 +207,7 @@
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
     "link": "https://youtube.com/live/ogYfgTz0UqA",
     "dataHora": "2026-12-16T19:00:00-03:00",
-    "titulo": "Desenhe comigo",
+    "titulo": "Transformando em Furry + Sketching",
     "duration": "3h6min",
     "descricao": "Live de desenho ao vivo no YouTube.",
     "mural": "/images/cronograma/mural/live-16-12-2026.webp",
@@ -232,7 +232,7 @@
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
     "link": "https://youtube.com/live/diyTbQDmcVY",
     "dataHora": "2026-12-21T19:30:00-03:00",
-    "titulo": "Desenhe comigo",
+    "titulo": "Desenhando no Krita - Finalizando desenho da thumb",
     "duration": "2h16min",
     "descricao": "Live de desenho ao vivo no YouTube.",
     "mural": "/images/cronograma/mural/artes-do-chat-live-21-12-2026-painel-1x1.webp",
@@ -245,9 +245,14 @@
     "tipo": "live",
     "categoria": "Desenho",
     "capa": "/images/cronograma/desenhe-comigo-lives.webp",
-    "link": "https://www.youtube.com/@desenhandocommack",
+    "link": "https://youtube.com/live/5Lp392Ew-CU",
     "dataHora": "2026-12-22T19:30:00-03:00",
-    "titulo": "Desenhe comigo",
-    "descricao": "Live de desenho ao vivo no YouTube."
+    "titulo": "Continuando OC Furry - Flats",
+    "duration": "2h23min",
+    "descricao": "Live de desenho ao vivo no YouTube.",
+    "mural": "/images/cronograma/mural/artes-do-chat-22-12-2026-painel-1x1.webp",
+    "supporters": [
+      "Pedrada"
+    ]
   }
 ]
