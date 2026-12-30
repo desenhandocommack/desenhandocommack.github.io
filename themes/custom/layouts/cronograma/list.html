@@ -2685,6 +2685,73 @@
     flex-shrink: 0;
   }
 
+  .calendario-semana-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .calendario-semana-wrap .calendario-semana-grid {
+    margin-bottom: 0;
+  }
+
+  .semana-sem-eventos-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(226, 232, 240, 0.72) 0%, rgba(224, 242, 254, 0.76) 100%);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border: 1px solid rgba(43, 184, 252, 0.3);
+    color: #173657;
+    text-align: center;
+  }
+
+  .semana-sem-eventos-overlay .material-symbols-rounded {
+    font-size: 28px;
+    color: #0284c7;
+    flex-shrink: 0;
+  }
+
+  .semana-sem-eventos-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+
+  .semana-sem-eventos-texto strong {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #173657;
+    line-height: 1.25;
+  }
+
+  .semana-sem-eventos-texto span {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  @media (max-width: 900px) {
+    .semana-sem-eventos-overlay {
+      padding: 18px 16px;
+    }
+
+    .semana-sem-eventos-texto strong {
+      font-size: 1rem;
+    }
+  }
+
   .calendario-semana-grid {
 
     display: grid;
@@ -4066,10 +4133,20 @@
 
 
 
-          <div id="calendario-semana-container" class="calendario-semana-grid">
+          <div class="calendario-semana-wrap has-semana-overlay">
+            <div class="semana-sem-eventos-overlay" role="note">
+              <span class="material-symbols-rounded" aria-hidden="true">event_busy</span>
+              <div class="semana-sem-eventos-texto">
+                <strong>Não teremos lives esta semana</strong>
+                <span>Voltamos semana que vem!</span>
+              </div>
+            </div>
 
-            <!-- Renderizado dinamicamente via JS -->
+            <div id="calendario-semana-container" class="calendario-semana-grid">
 
+              <!-- Renderizado dinamicamente via JS -->
+
+            </div>
           </div>
 
         </div>
