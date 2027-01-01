@@ -2696,6 +2696,10 @@
     margin-bottom: 0;
   }
 
+  .semana-sem-eventos-overlay[hidden] {
+    display: none !important;
+  }
+
   .semana-sem-eventos-overlay {
     position: absolute;
     inset: 0;
@@ -2743,7 +2747,11 @@
   }
 
   @media (max-width: 900px) {
-    .semana-sem-eventos-overlay {
+    .semana-sem-eventos-overlay[hidden] {
+    display: none !important;
+  }
+
+  .semana-sem-eventos-overlay {
       padding: 18px 16px;
     }
 
@@ -4826,6 +4834,11 @@
             container.appendChild(card);
 
           });
+
+          const semEventosOverlay = document.querySelector(".semana-sem-eventos-overlay");
+          if (semEventosOverlay) {
+            semEventosOverlay.hidden = Boolean(container.querySelector(".cal-item-evento"));
+          }
 
         }
 

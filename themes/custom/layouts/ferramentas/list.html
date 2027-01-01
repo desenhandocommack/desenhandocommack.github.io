@@ -22,9 +22,24 @@
 <div class="ferr-container">
   <section class="portfolio-hero ferr-hero">
     <h1>{{ .Title }}</h1>
-    <p>Ferramentas gratuitas do dia a dia para quem desenha e cria conteúdo. Tudo roda direto no navegador, sem cadastro e sem instalar nada.</p>
+    <p>Ferramentas gratuitas de navegador e aplicativos para quem desenha e cria conteúdo no dia a dia.</p>
   </section>
 
+  <!-- Abas: Ferramentas de Navegador / Aplicativos -->
+  <div class="ferr-tabs" role="tablist" aria-label="Tipo de ferramenta">
+    <button type="button" class="ferr-tab-btn is-active" role="tab" aria-selected="true" aria-controls="ferr-panel-web" id="ferr-tab-web" data-tab="web">
+      <span class="material-symbols-rounded" aria-hidden="true">language</span>
+      <span>Ferramentas de Navegador</span>
+      <span class="ferr-tab-count">{{ len $tools }}</span>
+    </button>
+    <button type="button" class="ferr-tab-btn" role="tab" aria-selected="false" aria-controls="ferr-panel-apps" id="ferr-tab-apps" data-tab="apps">
+      <span class="material-symbols-rounded" aria-hidden="true">smartphone</span>
+      <span>Aplicativos</span>
+      <span class="ferr-tab-count">1</span>
+    </button>
+  </div>
+
+  <div id="ferr-panel-web" class="ferr-tab-panel" role="tabpanel" aria-labelledby="ferr-tab-web">
   <div class="ferr-grid">
     {{ range $tools }}
     {{ $soon := eq .Params.status "em-breve" }}
@@ -77,7 +92,74 @@
       </div>
     </div>
   </div>
+  </div>
+
+  <!-- Aba de Aplicativos -->
+  <div id="ferr-panel-apps" class="ferr-tab-panel" role="tabpanel" aria-labelledby="ferr-tab-apps" hidden>
+    <div class="ferr-grid">
+      <a href="https://play.google.com/store/apps/details?id=com.desenhandocommack.mesadeluz&hl=pt_BR" target="_blank" rel="noopener noreferrer" class="ferr-card ferr-card-app">
+        <div class="ferr-card-banner ferr-app-banner">
+          <img src="/images/app-mesa-de-luz-icon.png" alt="Ícone do aplicativo Mesa de Luz" class="ferr-app-icon-img" />
+          <span class="ferr-status ok">Grátis · Android</span>
+        </div>
+
+        <div class="ferr-card-content">
+          <h2>Mesa de Luz</h2>
+          <p class="ferr-card-desc">Transforme a tela do celular ou tablet em uma mesa de luz para passar desenhos a limpo, estudar referências e treinar traço no papel — de volta na Play Store e 100% gratuito!</p>
+
+          <ul class="ferr-chips" aria-label="Categorias">
+            <li>Android</li>
+            <li>Google Play</li>
+            <li>Gratuito</li>
+          </ul>
+        </div>
+
+        <div class="ferr-card-footer">
+          <span class="ferr-card-cta">
+            Baixar na Google Play
+            <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
 </div>
+
+<script>
+  (function () {
+    const tabBtns = document.querySelectorAll(".ferr-tab-btn");
+    const panels = {
+      web: document.getElementById("ferr-panel-web"),
+      apps: document.getElementById("ferr-panel-apps")
+    };
+
+    function activateTab(key) {
+      if (!panels[key]) key = "web";
+      tabBtns.forEach((btn) => {
+        const active = btn.getAttribute("data-tab") === key;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      Object.keys(panels).forEach((k) => {
+        if (panels[k]) panels[k].hidden = k !== key;
+      });
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-tab");
+        activateTab(key);
+        if (history.replaceState) {
+          history.replaceState(null, "", key === "apps" ? "#aplicativos" : window.location.pathname);
+        }
+      });
+    });
+
+    if (window.location.hash === "#aplicativos") {
+      activateTab("apps");
+    }
+  })();
+</script>
 
 {{/* Dados estruturados (SEO): lista de ferramentas */}}
 {{ $items := slice }}

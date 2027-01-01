@@ -1,7 +1,7 @@
 {{ define "main" }}
 <main>
   <!-- SEÇÃO DE DESTAQUES COM SLIDES -->
-  <section class="slides-container">
+  <section class="slides-container" data-active-slide="0">
     <!-- agrupa todos os slides -->
 
     <!-- SLIDE 1: CURSO KRITA -->
@@ -42,6 +42,56 @@
           </a>
         </div>
       </div>
+    </div>
+
+    <!-- SLIDE 2: APP MESA DE LUZ -->
+    <div class="slide-content slide-app-mesa">
+      <div class="container">
+        <div class="slide-text">
+          <span class="slide-app-eyebrow">
+            <span class="material-symbols-rounded" aria-hidden="true">android</span>
+            DE VOLTA NA PLAY STORE
+          </span>
+          <h1>
+            <span class="nome-do-curso-krita nome-app-mesa">Mesa de Luz</span>
+            <span class="nome-do-curso-krita2 nome-app-mesa2">APP GRATUITO</span>
+          </h1>
+
+          <p>
+            Transforme a tela do seu celular ou tablet em uma mesa de luz para passar desenhos a limpo, estudar traços e praticar no papel.
+          </p>
+
+          <div class="btn-wrapper">
+            <a href="https://play.google.com/store/apps/details?id=com.desenhandocommack.mesadeluz&hl=pt_BR" target="_blank" rel="noopener noreferrer" class="slides-btn btn-main">
+              <span class="material-symbols-rounded">download</span>
+              BAIXAR GRÁTIS
+            </a>
+
+            <p class="info-btn">Gratuito na Google Play (Android)</p>
+          </div>
+        </div>
+
+        <div class="slide-image slide-app-visual-wrap">
+          <a href="https://play.google.com/store/apps/details?id=com.desenhandocommack.mesadeluz&hl=pt_BR" target="_blank" rel="noopener noreferrer" class="slide-app-card" aria-label="Baixar aplicativo Mesa de Luz gratuitamente na Google Play">
+            <div class="slide-app-glow" aria-hidden="true"></div>
+            <div class="slide-app-showcase">
+              <img src="/images/app-mesa-de-luz-icon.png" alt="Ícone oficial do aplicativo Mesa de Luz" class="slide-app-icon-hero" />
+              <strong class="slide-app-screen-title">Mesa de Luz</strong>
+              <span class="slide-app-screen-sub">Desenhando com Mack</span>
+              <span class="slide-app-pill">
+                <span class="material-symbols-rounded" aria-hidden="true">shop</span>
+                Google Play · Grátis
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bolinhas de navegação do banner -->
+    <div class="hero-slider-dots" role="tablist" aria-label="Alternar banners em destaque">
+      <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" aria-label="Banner 1: Curso Krita para Iniciantes" data-slide="0"></button>
+      <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Banner 2: Aplicativo Mesa de Luz" data-slide="1"></button>
     </div>
   </section>
 
@@ -120,6 +170,15 @@
                   <div class="card-link-text-wrapper">
                     <span class="badge video" style="background: #fe55bd; color: #fff;">Membros</span>
                     <span class="card-link-title">Clube do Aprendiz</span>
+                  </div>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.desenhandocommack.mesadeluz&hl=pt_BR" target="_blank" rel="noopener noreferrer" class="card-link-item visual">
+                  <div class="card-link-image-wrapper" style="background: #131b35; display: flex; align-items: center; justify-content: center; padding: 4px;">
+                    <img src="/images/app-mesa-de-luz-icon.png" alt="Ícone do app Mesa de Luz" style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px;">
+                  </div>
+                  <div class="card-link-text-wrapper">
+                    <span class="badge" style="background: #16a34a; color: #fff;">App Grátis</span>
+                    <span class="card-link-title">Mesa de Luz (Android)</span>
                   </div>
                 </a>
               </div>
@@ -250,6 +309,48 @@
 </main>
 
 <script>
+
+  // SCRIPT DO BANNER PRINCIPAL (SLIDES + BOLINHAS; PARA O AUTOMÁTICO AO CLICAR NA BOLINHA)
+  (function () {
+    const slidesContainer = document.querySelector(".slides-container");
+    const slides = Array.from(document.querySelectorAll(".slides-container .slide-content"));
+    const dots = Array.from(document.querySelectorAll(".hero-slider-dots .hero-dot"));
+    if (!slidesContainer || slides.length < 2 || dots.length < 2) return;
+
+    let current = 0;
+    let autoTimer = null;
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slidesContainer.setAttribute("data-active-slide", String(current));
+      slides.forEach((s, i) => {
+        s.classList.toggle("active", i === current);
+      });
+      dots.forEach((d, i) => {
+        const isActive = i === current;
+        d.classList.toggle("is-active", isActive);
+        d.setAttribute("aria-selected", String(isActive));
+      });
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        window.clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        stopAuto(); // Para o automático para o visitante poder ler com calma
+        showSlide(Number(dot.getAttribute("data-slide") || 0));
+      });
+    });
+
+    autoTimer = window.setInterval(() => {
+      showSlide(current + 1);
+    }, 5000);
+  })();
 
   // SCRIPT DE SCROLL COM AS SETAS (SEÇÃO CONTEÚDOS)
   (function () {

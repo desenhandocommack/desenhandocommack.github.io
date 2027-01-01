@@ -1671,3 +1671,380 @@ video {
   visibility: visible !important;
   pointer-events: auto !important;
 }
+
+
+/* ==========================================================================
+   SLIDER DE DESTAQUES DA HOME (MÚLTIPLOS SLIDES + BOLINHAS + APP MESA DE LUZ)
+   ========================================================================== */
+.slides-container {
+  position: relative;
+}
+
+.slides-container .slide-content {
+  display: none;
+}
+
+.slides-container .slide-content.active {
+  display: block;
+  animation: heroSlideFade 0.42s ease;
+}
+
+@keyframes heroSlideFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Bolinhas de navegação do banner */
+.hero-slider-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: transparent;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.16s ease;
+}
+
+.hero-dot:hover {
+  transform: scale(1.15);
+  border-color: #fff751;
+}
+
+.hero-dot.is-active {
+  width: 28px;
+  background: #fff751;
+  border-color: #fff751;
+}
+
+/* Slide 2: App Mesa de Luz */
+.slide-app-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.slide-app-eyebrow .material-symbols-rounded {
+  font-size: 16px;
+  color: #fff751;
+}
+
+.nome-app-mesa {
+  font-size: clamp(3.2rem, 6vw, 5.4rem);
+  line-height: 1.05;
+  display: block;
+}
+
+.nome-app-mesa2 {
+  margin-top: 0.15rem;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+.slide-app-visual-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-app-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 18px;
+  transition: transform 0.25s ease;
+}
+
+.slide-app-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.slide-app-glow {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 247, 81, 0.55) 0%, rgba(254, 85, 189, 0.22) 55%, rgba(255, 255, 255, 0) 75%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.slide-app-phone {
+  position: relative;
+  width: 260px;
+  height: 360px;
+  padding: 12px;
+  border-radius: 34px;
+  background: #0f172a;
+  box-shadow: 0 28px 60px -18px rgba(15, 23, 42, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.22);
+  display: flex;
+}
+
+.slide-app-screen {
+  flex: 1;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 32%, #ffffff 0%, #fffde7 52%, #e0f2fe 100%);
+  box-shadow: inset 0 0 36px rgba(255, 247, 81, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 18px;
+  gap: 8px;
+}
+
+.slide-app-sun {
+  font-size: 64px;
+  color: #f59e0b;
+  filter: drop-shadow(0 6px 16px rgba(245, 158, 11, 0.45));
+}
+
+.slide-app-screen-title {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #173657;
+  line-height: 1.15;
+}
+
+.slide-app-screen-sub {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.slide-app-pill {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2bb8fc, #fe55bd);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 8px 18px -8px rgba(254, 85, 189, 0.6);
+}
+
+.slide-app-pill .material-symbols-rounded {
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .slides-container {
+    padding-bottom: 5.5rem;
+  }
+
+  .hero-slider-dots {
+    bottom: 18px;
+  }
+
+  .slide-app-phone {
+    width: 220px;
+    height: 290px;
+  }
+}
+
+
+/* ==========================================================================
+   MENU PRINCIPAL MAIS ESTREITO + BANNER AJUSTADO À TELA + TEMA MESA DE LUZ
+   ========================================================================== */
+.main-nav {
+  padding: 0.36rem 1.75rem;
+}
+
+.main-nav .logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.main-nav .menu {
+  gap: 1.15rem;
+}
+
+.main-nav .menu a {
+  font-size: 0.9rem;
+  padding: 0.34rem 0.78rem;
+}
+
+.nav-actions .botao-membro,
+.nav-actions .botao-doar {
+  padding: 0.36rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+/* Banner preenche a 1ª tela inteira sem precisar rolar (descontando o menu) */
+.slides-container {
+  height: calc(100svh - 56px);
+  min-height: 520px;
+  max-height: 920px;
+  padding: 1.25rem 0 3.75rem;
+  box-sizing: border-box;
+  transition: background 0.55s ease;
+}
+
+.slides-container[data-active-slide="1"] {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 42%, #bae6fd 100%);
+}
+
+/* Tipografia e botão exclusivos do Slide 2 (App Mesa de Luz — tema claro cinzinha + azul) */
+.slide-app-mesa .slide-text p {
+  color: #334155;
+}
+
+.slide-app-mesa .slide-text .info-btn {
+  color: #475569;
+}
+
+.slide-app-mesa .slide-app-eyebrow {
+  background: rgba(2, 132, 199, 0.12);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  color: #0369a1;
+}
+
+.slide-app-mesa .slide-app-eyebrow .material-symbols-rounded {
+  color: #0284c7;
+}
+
+.slide-app-mesa .nome-app-mesa {
+  color: #173657;
+  text-shadow: none;
+}
+
+.slide-app-mesa .nome-app-mesa2 {
+  color: #0284c7;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.slide-app-mesa .slides-btn {
+  background: #0284c7;
+  color: #ffffff;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.slide-app-mesa .slides-btn:hover {
+  background: #0369a1;
+}
+
+.slide-app-mesa .slides-btn .material-symbols-rounded {
+  color: #ffffff;
+}
+
+.slides-container[data-active-slide="1"] .hero-slider-dots {
+  background: rgba(23, 54, 87, 0.12);
+}
+
+.slides-container[data-active-slide="1"] .hero-dot {
+  border-color: rgba(23, 54, 87, 0.45);
+}
+
+.slides-container[data-active-slide="1"] .hero-dot.is-active {
+  background: #0284c7;
+  border-color: #0284c7;
+}
+
+.slides-container .slide-image img:not(.slide-app-icon-hero) {
+  max-height: calc(100svh - 155px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Card visual do App Mesa de Luz com o ícone oficial da Google Play */
+.slide-app-showcase {
+  position: relative;
+  width: 280px;
+  padding: 32px 24px 26px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 50px -18px rgba(23, 54, 87, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.slide-app-icon-hero {
+  width: 148px;
+  height: 148px;
+  border-radius: 32px;
+  object-fit: cover;
+  box-shadow: 0 18px 34px -10px rgba(23, 54, 87, 0.28), 0 0 0 3px #ffffff;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.slide-app-showcase .slide-app-screen-title {
+  color: #173657;
+}
+
+.slide-app-showcase .slide-app-screen-sub {
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .main-nav {
+    padding: 0.4rem 1rem;
+  }
+
+  .main-nav .logo img {
+    height: 34px;
+  }
+
+  .slides-container {
+    height: auto;
+    min-height: calc(100svh - 52px);
+    max-height: none;
+    padding: 2.5rem 1rem 4.75rem;
+  }
+
+  .slide-app-showcase {
+    width: 230px;
+    padding: 24px 18px 20px;
+  }
+
+  .slide-app-icon-hero {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+  }
+}

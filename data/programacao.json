@@ -254,5 +254,25 @@
     "supporters": [
       "Pedrada"
     ]
+  },
+  {
+    "id": "live-04jan2027",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.webp",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2027-01-04T19:00:00-03:00",
+    "titulo": "Desenhe comigo",
+    "descricao": "Live de desenho ao vivo no YouTube."
+  },
+  {
+    "id": "live-05jan2027",
+    "tipo": "live",
+    "categoria": "Desenho",
+    "capa": "/images/cronograma/desenhe-comigo-lives.webp",
+    "link": "https://www.youtube.com/@desenhandocommack",
+    "dataHora": "2027-01-05T19:00:00-03:00",
+    "titulo": "Desenhe comigo",
+    "descricao": "Live de desenho ao vivo no YouTube."
   }
 ]
